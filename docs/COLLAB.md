@@ -2060,3 +2060,30 @@ T111 QA finale documentata in VALIDATION.md: build17:09 geometria2D/3D, texture 
 
 ### 2026-12-09 16:58 · ? · DONE `T68`
 **UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): i comandi esistono in App/Sources/UI/Features (Chamfer, Split, Pattern, PressPull...) consegnati con T84-T89; collaudo manuale in DA_PROVARE.md.
+
+### 2026-12-09 17:01 · claude · DONE `T77`
+**Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file** — Pulizia grafo 9/12 (decisione di Ross): Schizzo v1 consegnato: modello nel core (CADCore/Sketch), parametri delle entità in SketchInspector, asola e poligono, salvataggio nel file (SketchStore). Prove manuali in DA_PROVARE.md.
+
+### 2026-12-09 17:01 · claude · DONE `T73`
+**Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard** — Pulizia grafo 9/12 (decisione di Ross): Home progetti consegnata: ProjectLibrary, HomeView con Recenti e cartelle, ThumbnailRenderer, salva e salva con nome in DesignModel+Files; T74 che ne dipende è già chiuso. La prova a schermo della scelta cartella resta in DA_PROVARE.md.
+
+### 2026-12-09 17:01 · claude · DONE `T52`
+**Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude** — Pulizia grafo 9/12 (decisione di Ross): Chat in app consegnata: AssistantPanel, AssistantSession, AnthropicStream, ClaudeProvider; modifiche annullabili con Cmd+Z (T81). Prova dal vivo con chiave: Ross.
+
+### 2026-12-09 17:01 · ? · DONE `T27`
+**Documento v2: parti, occorrenze, ID stabili, parametri e migrazione** — Pulizia grafo 9/12 (decisione di Ross): superato da T82 (documento v2 con timeline e migrazione v1), T87 (componenti collegati) e Parameters.swift.
+
+### 2026-12-09 17:01 · ? · DONE `T28`
+**Motore feature parametrico: DAG, rebuild deterministico e diagnosi** — Pulizia grafo 9/12 (decisione di Ross): superato da un'architettura diversa: timeline lineare al posto del DAG, con valutazione T82/T84 e ricostruzione incrementale deterministica T90. Se in futuro servono dipendenze a grafo, aprire un task nuovo.
+
+### 2026-12-09 17:01 · ? · DONE `T30`
+**Riferimenti topologici stabili e snapshot CAD per il renderer** — Pulizia grafo 9/12 (decisione di Ross): superato da T75 (B-rep con ID stabili e snapshot) e T76 (selezione e renderer sullo snapshot).
+
+### 2026-12-09 17:01 · ? · DONE `T67`
+**UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore** — Pulizia grafo 9/12 (decisione di Ross): TimelineBar gestisce modifica, elimina, soppressione e marker di rollback (consegnati con T82). Stati di errore non verificati a schermo.
+
+### 2026-12-09 17:01 · claude · HANDOFF `T97`
+**Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude)** — Pulizia grafo 9/12 (decisione di Ross): claim del 27/9 rilasciato. Consegnato finora: scheda importata con viste Gerber, Assemblata 2D e 3D (T111), produzione, vista schema, import librerie, chat sul circuito. Resta: editor veri di librerie, schema e PCB, che dipendono dai motori E1-E3 di Codex (T92-T94).
+
+### 2026-12-09 17:01 · claude · NOTA
+Pulizia grafo 9/12, seconda parte. Lasciati aperti perché coperti solo in parte, con il residuo reale: T29 manca il riordino delle feature; T31 mancano sweep e loft (fori, raccordi, guscio e serie ci sono); T32 manca il solver dei gradi di libertà (componenti e giunti ci sono); T33 da verificare moto e riferimenti esterni (interferenze e distinta ci sono); T34-T37 lamiera: ci sono regola, flange, orli, scarichi, sviluppo, DXF e tavola di piega, mancano flangia a contorno, rip, lofted, conversione e Unfold-Refold completo; T54 mancano gli strumenti di schizzo per l'assistente; T69 verifica colori nella GUI di Bambu Studio non completata; T03, T11, T12, T20-T23 non iniziati o non verificabili dal codice. T26 e T62 restano bloccati perché annullati (niente OCCT). I task elettronica di Codex (T92-T96, T98) non sono stati toccati.

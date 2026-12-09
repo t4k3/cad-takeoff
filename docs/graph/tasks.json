@@ -524,7 +524,7 @@
       "id": "T27",
       "title": "Documento v2: parti, occorrenze, ID stabili, parametri e migrazione",
       "phase": "7 · Fondazioni CAD",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T24",
         "T03"
@@ -535,13 +535,17 @@
         "docs/architecture/API.md"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 ?: Pulizia grafo 9/12 (decisione di Ross): superato da T82 (documento v2 con timeline e migrazione v1), T87 (componenti collegati) e Parameters.swift."
+      ]
     },
     {
       "id": "T30",
       "title": "Riferimenti topologici stabili e snapshot CAD per il renderer",
       "phase": "7 · Fondazioni CAD",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T75",
         "T27"
@@ -552,7 +556,11 @@
         "docs/architecture/API.md"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 ?: Pulizia grafo 9/12 (decisione di Ross): superato da T75 (B-rep con ID stabili e snapshot) e T76 (selezione e renderer sullo snapshot)."
+      ]
     },
     {
       "id": "T40",
@@ -592,7 +600,7 @@
       "id": "T28",
       "title": "Motore feature parametrico: DAG, rebuild deterministico e diagnosi",
       "phase": "7 · Fondazioni CAD",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T75",
         "T27",
@@ -605,7 +613,11 @@
         "docs/architecture/API.md"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 ?: Pulizia grafo 9/12 (decisione di Ross): superato da un'architettura diversa: timeline lineare al posto del DAG, con valutazione T82/T84 e ricostruzione incrementale deterministica T90. Se in futuro servono dipendenze a grafo, aprire un task nuovo."
+      ]
     },
     {
       "id": "T29",
@@ -979,7 +991,7 @@
       "id": "T52",
       "title": "Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude",
       "phase": "6 · Assistente e MCP",
-      "status": "in_progress",
+      "status": "done",
       "deps": [
         "T47",
         "T25"
@@ -993,7 +1005,11 @@
       ],
       "suggested": "claude",
       "owner": "claude",
-      "started": "2026-09-25 10:03"
+      "started": "2026-09-25 10:03",
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 claude: Pulizia grafo 9/12 (decisione di Ross): Chat in app consegnata: AssistantPanel, AssistantSession, AnthropicStream, ClaudeProvider; modifiche annullabili con Cmd+Z (T81). Prova dal vivo con chiave: Ross."
+      ]
     },
     {
       "id": "T53",
@@ -1286,7 +1302,7 @@
       "id": "T67",
       "title": "UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore",
       "phase": "M1 · Ciclo Fusion",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T63",
         "T25"
@@ -1296,7 +1312,11 @@
         "App/Sources/UI/Timeline"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 ?: Pulizia grafo 9/12 (decisione di Ross): TimelineBar gestisce modifica, elimina, soppressione e marker di rollback (consegnati con T82). Stati di errore non verificati a schermo."
+      ]
     },
     {
       "id": "T68",
@@ -1418,7 +1438,7 @@
       "id": "T73",
       "title": "Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard",
       "phase": "2 · UX",
-      "status": "in_progress",
+      "status": "done",
       "deps": [
         "T17"
       ],
@@ -1431,7 +1451,11 @@
       ],
       "suggested": "claude",
       "owner": "claude",
-      "started": "2026-09-25 11:21"
+      "started": "2026-09-25 11:21",
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 claude: Pulizia grafo 9/12 (decisione di Ross): Home progetti consegnata: ProjectLibrary, HomeView con Recenti e cartelle, ThumbnailRenderer, salva e salva con nome in DesignModel+Files; T74 che ne dipende è già chiuso. La prova a schermo della scelta cartella resta in DA_PROVARE.md."
+      ]
     },
     {
       "id": "T74",
@@ -1498,7 +1522,7 @@
       "id": "T77",
       "title": "Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file",
       "phase": "2 · UX",
-      "status": "in_progress",
+      "status": "done",
       "deps": [
         "T61"
       ],
@@ -1512,7 +1536,11 @@
       ],
       "suggested": "claude",
       "owner": "claude",
-      "started": "2026-09-25 11:33"
+      "started": "2026-09-25 11:33",
+      "finished": "2026-12-09 17:01",
+      "notes": [
+        "2026-12-09 17:01 claude: Pulizia grafo 9/12 (decisione di Ross): Schizzo v1 consegnato: modello nel core (CADCore/Sketch), parametri delle entità in SketchInspector, asola e poligono, salvataggio nel file (SketchStore). Prove manuali in DA_PROVARE.md."
+      ]
     },
     {
       "id": "T78",
@@ -1923,7 +1951,7 @@
       "id": "T97",
       "title": "Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude)",
       "phase": "Elettronica",
-      "status": "in_progress",
+      "status": "todo",
       "deps": [
         "T91",
         "T99"
@@ -1934,8 +1962,11 @@
         "App/Sources/UI/Workspace/Ribbon.swift"
       ],
       "suggested": "claude",
-      "owner": "claude",
-      "started": "2026-09-27 10:39"
+      "owner": null,
+      "started": "2026-09-27 10:39",
+      "notes": [
+        "2026-12-09 17:01 claude: Pulizia grafo 9/12 (decisione di Ross): claim del 27/9 rilasciato. Consegnato finora: scheda importata con viste Gerber, Assemblata 2D e 3D (T111), produzione, vista schema, import librerie, chat sul circuito. Resta: editor veri di librerie, schema e PCB, che dipendono dai motori E1-E3 di Codex (T92-T94)."
+      ]
     },
     {
       "id": "T98",

@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-09 16:58. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-09 17:01. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -45,18 +45,18 @@ flowchart LR
     T20["T20 · Comandi, menu, scorciatoie, stati vuoti, onboarding<br/><i>claude</i>"]:::todo
     T25["T25 · Pannello comando generico stile Fusion (OK/Annulla, anteprima, da ParameterSpec)<br/><i>claude</i>"]:::done
     T61["T61 · Schizzo v0: disegno XY (linea, rettangolo, cerchio, poligono) + Estrudi via add_extrude<br/><i>claude</i>"]:::done
-    T73["T73 · Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard<br/><i>claude</i>"]:::in_progress
+    T73["T73 · Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard<br/><i>claude</i>"]:::done
     T74["T74 · Import da Fusion 360: add-in Fusion che esporta timeline/schizzi/parametri + import mesh STL/3MF/OBJ nella Home<br/><i>claude</i>"]:::done
-    T77["T77 · Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file<br/><i>claude</i>"]:::in_progress
+    T77["T77 · Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file<br/><i>claude</i>"]:::done
   end
   subgraph P7["6 · CAD parametrico"]
     T24["T24 · Requisiti e architettura: lamiera completa, storico parametrico, parti e assiemi<br/><i>codex</i>"]:::done
   end
   subgraph P8["7 · Fondazioni CAD"]
     T26["T26 · Spike kernel B-rep macOS: OCCT, bridge Swift e prove topologiche<br/><i>codex</i>"]:::blocked
-    T27["T27 · Documento v2: parti, occorrenze, ID stabili, parametri e migrazione<br/><i>claude</i>"]:::todo
-    T30["T30 · Riferimenti topologici stabili e snapshot CAD per il renderer<br/><i>claude</i>"]:::todo
-    T28["T28 · Motore feature parametrico: DAG, rebuild deterministico e diagnosi<br/><i>claude</i>"]:::todo
+    T27["T27 · Documento v2: parti, occorrenze, ID stabili, parametri e migrazione<br/><i>claude</i>"]:::done
+    T30["T30 · Riferimenti topologici stabili e snapshot CAD per il renderer<br/><i>claude</i>"]:::done
+    T28["T28 · Motore feature parametrico: DAG, rebuild deterministico e diagnosi<br/><i>claude</i>"]:::done
     T29["T29 · Storico persistente: edit session, rollback, soppressione e riordino<br/><i>claude</i>"]:::todo
   end
   subgraph P9["10 · UX CAD"]
@@ -89,7 +89,7 @@ flowchart LR
     T49["T49 · MCP core nell'app: JSON-RPC, tools/list-call, HTTP localhost + token, stato in UI<br/><i>claude</i>"]:::done
     T50["T50 · Connettore Claude: bridge stdio ftk-mcp, config Claude Desktop/Code, guida<br/><i>claude</i>"]:::done
     T51["T51 · Connettore ChatGPT: MCP remoto HTTPS, auth, setup ChatGPT, guida<br/><i>claude</i>"]:::done
-    T52["T52 · Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude<br/><i>claude</i>"]:::in_progress
+    T52["T52 · Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude<br/><i>claude</i>"]:::done
     T53["T53 · Provider OpenAI per la chat in-app<br/><i>codex</i>"]:::done
     T54["T54 · Strumenti CAD v2: schizzi, storico, lamiera, assiemi esposti all'assistente<br/><i>claude</i>"]:::todo
     T55["T55 · Prova end-to-end: stessa richiesta via Claude, ChatGPT e chat in-app<br/><i>claude</i>"]:::todo
@@ -110,7 +110,7 @@ flowchart LR
     T64["T64 · Schizzo persistente su piano o faccia piana + proiezione spigoli<br/><i>claude</i>"]:::done
     T65["T65 · Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione<br/><i>claude</i>"]:::done
     T66["T66 · UX schizzo su faccia (camera normale, proiezione spigoli), migrazione schizzo v0<br/><i>claude</i>"]:::done
-    T67["T67 · UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore<br/><i>claude</i>"]:::todo
+    T67["T67 · UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore<br/><i>claude</i>"]:::done
     T68["T68 · UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione<br/><i>claude</i>"]:::done
     T70["T70 · Kernel B-rep proprietario (poliedrico, metadati superficie, booleane robuste, naming persistente) — niente OCCT<br/><i>claude</i>"]:::done
     T72["T72 · UX selezione facce e spigoli: filtro Corpo/Faccia/Spigolo, hover, selezione, misure (adattatore provvisorio finché T30)<br/><i>claude</i>"]:::done
@@ -161,7 +161,7 @@ flowchart LR
     T94["T94 · Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico<br/><i>codex</i>"]:::todo
     T95["T95 · Elettronica E4: Gerber e forature, rilascio BOM/CPL e collaudo JLCPCB<br/><i>codex</i>"]:::todo
     T96["T96 · Elettronica E5: collegamento PCB-assieme, modelli componenti e interferenze 3D<br/><i>codex</i>"]:::todo
-    T97["T97 · Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude)<br/><i>claude</i>"]:::in_progress
+    T97["T97 · Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude)<br/><i>claude</i>"]:::todo
     T98["T98 · Elettronica E6: strumenti MCP equivalenti alla UI e accettazione scheda reale<br/><i>codex</i>"]:::todo
     T99["T99 · Aggancio ElectronicsCore nell'app: package nel progetto Xcode, ponte Model/Electronics, documento elettronico nel progetto/Home, test elettronica nella CI<br/><i>claude</i>"]:::done
     T100["T100 · Elettronica: strumenti assistente/MCP sopra il catalogo comandi E2 (stesse transazioni della UI)<br/><i>claude</i>"]:::done
@@ -406,11 +406,17 @@ flowchart LR
 
 - **T03** Validazione input + CADError nel core (porta test Codex) — suggerito: claude
 - **T20** Comandi, menu, scorciatoie, stati vuoti, onboarding — suggerito: claude
-- **T67** UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore — suggerito: claude
+- **T23** Dialog di esportazione STL/3MF (formato, risoluzione, anteprima) — suggerito: claude
+- **T40** UX parti e assiemi: browser gerarchico e componente attivo — suggerito: claude
+- **T29** Storico persistente: edit session, rollback, soppressione e riordino — suggerito: claude
+- **T32** Assiemi: occorrenze, trasformazioni, grounding, giunti e solver DOF — suggerito: claude
+- **T54** Strumenti CAD v2: schizzi, storico, lamiera, assiemi esposti all'assistente — suggerito: claude
+- **T55** Prova end-to-end: stessa richiesta via Claude, ChatGPT e chat in-app — suggerito: claude
 - **T69** Verifica 3MF nei tre slicer e aggiornamento grafo sorgente — suggerito: claude
 - **T92** Elettronica E1: librerie native, import KiCad/EasyEDA e catalogo JLCPCB — suggerito: codex
 - **T93** Elettronica E2: schema gerarchico, ERC e comandi transazionali per UI e assistente — suggerito: codex
 - **T94** Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico — suggerito: codex
+- **T97** Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) — suggerito: claude
 
 ## Tabella
 
@@ -443,11 +449,11 @@ flowchart LR
 | T24 | Requisiti e architettura: lamiera completa, storico parametrico, parti e assiemi | done | codex | T02 | docs/requirements<br>docs/architecture/PROJECT.md<br>docs/architecture/API.md |
 | T25 | Pannello comando generico stile Fusion (OK/Annulla, anteprima, da ParameterSpec) | done | claude | T17 | App/Sources/UI/Command<br>App/Sources/UI/Previews<br>App/Sources/UI/Workspace<br>App/Sources/UI/Viewport/ViewportContainer.swift |
 | T26 | Spike kernel B-rep macOS: OCCT, bridge Swift e prove topologiche | blocked | codex | T24 | Experiments/GeometryKernel<br>docs/requirements/KERNEL_SPIKE.md |
-| T27 | Documento v2: parti, occorrenze, ID stabili, parametri e migrazione | todo | claude | T24, T03 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
-| T30 | Riferimenti topologici stabili e snapshot CAD per il renderer | todo | claude | T75, T27 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
+| T27 | Documento v2: parti, occorrenze, ID stabili, parametri e migrazione | done | claude | T24, T03 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
+| T30 | Riferimenti topologici stabili e snapshot CAD per il renderer | done | claude | T75, T27 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T40 | UX parti e assiemi: browser gerarchico e componente attivo | todo | claude | T25, T27 | App/Sources/UI |
 | T45 | UX selezione CAD di facce-spigoli e riferimenti per istanza | done | claude | T19, T30 | App/Sources/UI |
-| T28 | Motore feature parametrico: DAG, rebuild deterministico e diagnosi | todo | claude | T75, T27, T15, T30 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
+| T28 | Motore feature parametrico: DAG, rebuild deterministico e diagnosi | done | claude | T75, T27, T15, T30 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T29 | Storico persistente: edit session, rollback, soppressione e riordino | todo | claude | T28, T04 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T31 | Modellazione parti B-rep: fori, raccordi, guscio, serie, sweep e loft | todo | claude | T28, T29, T06, T09 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T32 | Assiemi: occorrenze, trasformazioni, grounding, giunti e solver DOF | todo | claude | T27, T28, T30 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
@@ -468,7 +474,7 @@ flowchart LR
 | T49 | MCP core nell'app: JSON-RPC, tools/list-call, HTTP localhost + token, stato in UI | done | claude | T47 | App/Sources/Integration/MCP<br>App/Sources/UI/Connectors<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/Sources/UI/Workspace/StatusBar.swift |
 | T50 | Connettore Claude: bridge stdio ftk-mcp, config Claude Desktop/Code, guida | done | claude | T49 | Tools/ftk-mcp<br>docs/connectors/CLAUDE.md<br>project.yml<br>scripts/install-claude-connector.sh<br>App/Sources/UI/Connectors |
 | T51 | Connettore ChatGPT: MCP remoto HTTPS, auth, setup ChatGPT, guida | done | claude | T49 | App/Sources/UI/Connectors |
-| T52 | Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude | in_progress | claude | T47, T25 | App/Sources/UI/Assistant<br>App/Sources/Integration/Assistant<br>App/Sources/UI/Workspace<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/Sources/UI/Previews |
+| T52 | Chat assistente in-app: pannello, streaming, schede strumenti con Annulla, provider Claude | done | claude | T47, T25 | App/Sources/UI/Assistant<br>App/Sources/Integration/Assistant<br>App/Sources/UI/Workspace<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/Sources/UI/Previews |
 | T53 | Provider OpenAI per la chat in-app | done | codex | T47 | App/Sources/Integration/OpenAI<br>Tests/OpenAIProvider<br>scripts/test-openai-provider.sh |
 | T54 | Strumenti CAD v2: schizzi, storico, lamiera, assiemi esposti all'assistente | todo | claude | T48, T28 | App/Sources/Model/Tools |
 | T55 | Prova end-to-end: stessa richiesta via Claude, ChatGPT e chat in-app | todo | claude | T50, T51, T52, T53, T48 | docs/connectors/E2E.md |
@@ -483,17 +489,17 @@ flowchart LR
 | T64 | Schizzo persistente su piano o faccia piana + proiezione spigoli | done | claude | T63 | Packages/CADCore/Sources/CADCore/Sketch |
 | T65 | Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione | done | claude | T63, T64 | Packages/CADCore/Sources/CADCore/Features |
 | T66 | UX schizzo su faccia (camera normale, proiezione spigoli), migrazione schizzo v0 | done | claude | T64, T45 | App/Sources/UI/Sketch |
-| T67 | UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore | todo | claude | T63, T25 | App/Sources/UI/Workspace/TimelineBar.swift<br>App/Sources/UI/Timeline |
+| T67 | UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore | done | claude | T63, T25 | App/Sources/UI/Workspace/TimelineBar.swift<br>App/Sources/UI/Timeline |
 | T68 | UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione | done | claude | T65, T45, T25 | App/Sources/UI/Command<br>App/Sources/UI/Features |
 | T69 | Verifica 3MF nei tre slicer e aggiornamento grafo sorgente | todo | claude | T59 | docs/architecture<br>scripts/architecture_graph.py<br>docs/requirements/PRINT_3MF.md<br>Tests/ThreeMF<br>result.json |
 | T70 | Kernel B-rep proprietario (poliedrico, metadati superficie, booleane robuste, naming persistente) — niente OCCT | done | claude | T24 | Packages/CADCore/Sources/CADCore/Kernel<br>Packages/CADCore/Tests/CADCoreTests<br>App/Sources/Model<br>scripts/test-assistant-tools.sh<br>scripts/test-mcp-integration.sh<br>scripts/test-3mf.sh<br>Tests/AssistantTools/Runner.swift<br>docs/requirements/KERNEL_V1.md<br>docs/ROADMAP.md<br>docs/architecture |
 | T71 | Allineare roadmap e regole sulle dipendenze alla richiesta di Ross | done | codex | T24 | docs/ROADMAP.md<br>docs/requirements/DEPENDENCY_POLICY.md<br>docs/requirements/CAD_SCOPE_V2.md<br>docs/architecture/PROJECT.md |
 | T72 | UX selezione facce e spigoli: filtro Corpo/Faccia/Spigolo, hover, selezione, misure (adattatore provvisorio finché T30) | done | claude | T19 | App/Sources/UI/Viewport<br>App/Sources/UI/Selection<br>App/Sources/UI/Workspace |
-| T73 | Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard | in_progress | claude | T17 | App/Sources/Integration/Projects<br>App/Sources/UI/Home<br>App/Sources/UI/Workspace<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/FusionTakeoff.entitlements |
+| T73 | Home progetti locale: libreria progetti/cartelle/disegni, miniature, file corrente (salva/salva con nome), dashboard | done | claude | T17 | App/Sources/Integration/Projects<br>App/Sources/UI/Home<br>App/Sources/UI/Workspace<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/FusionTakeoff.entitlements |
 | T74 | Import da Fusion 360: add-in Fusion che esporta timeline/schizzi/parametri + import mesh STL/3MF/OBJ nella Home | done | claude | T73 | Tools/FusionAddin<br>App/Sources/Integration/FusionImport<br>App/Sources/UI/Home |
 | T75 | Fondazione CAD: B-rep primitive e snapshot renderer (prima consegna T70) | done | codex | T24 | docs/requirements/KERNEL_V1.md |
 | T76 | Collegare selezione e renderer allo snapshot CADCore al posto di DerivedTopology | done | claude | T72, T75 | App/Sources/UI/Viewport<br>App/Sources/UI/Selection<br>App/Sources/UI/Workspace |
-| T77 | Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file | in_progress | claude | T61 | Packages/CADCore/Sources/CADCore/Sketch<br>Packages/CADCore/Tests/CADCoreTests/SketchTests.swift<br>App/Sources/UI/Sketch<br>App/Sources/UI/Workspace<br>App/Sources/UI/Viewport/ViewportContainer.swift<br>App/Sources/Integration/Projects |
+| T77 | Schizzo v1 (Ross+Claude): modello nel core, parametri delle entità nel pannello, asola, poligono completo, salvataggio nel file | done | claude | T61 | Packages/CADCore/Sources/CADCore/Sketch<br>Packages/CADCore/Tests/CADCoreTests/SketchTests.swift<br>App/Sources/UI/Sketch<br>App/Sources/UI/Workspace<br>App/Sources/UI/Viewport/ViewportContainer.swift<br>App/Sources/Integration/Projects |
 | T78 | Base lamiera propria: regola versionata, piastra e flangia singola, sviluppo e DXF | done | codex | T75 | Packages/CADCore/Sources/CADCore/SheetMetal<br>Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift<br>Tests/SheetMetal<br>scripts/test-sheet-metal.sh<br>scripts/ci.sh<br>docs/requirements/SHEET_METAL.md<br>docs/requirements/SHEET_METAL_V1.md<br>docs/ROADMAP.md<br>docs/architecture |
 | T79 | Integrare base lamiera in Model, persistenza .ftk e strumenti chat/MCP con undo | done | claude | T78, T77 | App/Sources/Model<br>Packages/CADCore/Sources/CADCore/Document.swift<br>Tests/SheetMetalIntegration<br>scripts/test-sheet-metal-integration.sh<br>docs/requirements/SHEET_METAL_V1.md |
 | T80 | UX lamiera base: regola, piastra, flangia, anteprima piegato-piatto ed export | done | claude | T79, T25 | App/Sources/UI/SheetMetal<br>App/Sources/UI/Workspace<br>App/Sources/UI/Viewport<br>App/Sources/Integration/Projects |
@@ -513,7 +519,7 @@ flowchart LR
 | T94 | Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico | todo | codex | T91, T102 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics<br>scripts/test-electronics.sh |
 | T95 | Elettronica E4: Gerber e forature, rilascio BOM/CPL e collaudo JLCPCB | todo | codex | T92, T94, T103 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics |
 | T96 | Elettronica E5: collegamento PCB-assieme, modelli componenti e interferenze 3D | todo | codex | T91, T92 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics |
-| T97 | Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) | in_progress | claude | T91, T99 | App/Sources/UI/Electronics<br>App/Sources/Model/Electronics<br>App/Sources/UI/Workspace/Ribbon.swift |
+| T97 | Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) | todo | claude | T91, T99 | App/Sources/UI/Electronics<br>App/Sources/Model/Electronics<br>App/Sources/UI/Workspace/Ribbon.swift |
 | T98 | Elettronica E6: strumenti MCP equivalenti alla UI e accettazione scheda reale | todo | codex | T93, T94, T95, T96, T97, T100 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics |
 | T99 | Aggancio ElectronicsCore nell'app: package nel progetto Xcode, ponte Model/Electronics, documento elettronico nel progetto/Home, test elettronica nella CI | done | claude | T91 | App/Sources/Model/Electronics<br>project.yml<br>scripts/ci.sh |
 | T100 | Elettronica: strumenti assistente/MCP sopra il catalogo comandi E2 (stesse transazioni della UI) | done | claude | T102, T99 | App/Sources/Model/Tools |
