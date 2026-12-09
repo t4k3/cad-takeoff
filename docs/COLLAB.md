@@ -2027,3 +2027,36 @@ T111 QA finale documentata in VALIDATION.md: build17:09 geometria2D/3D, texture 
 
 ### 2026-09-28 17:22 · codex · DONE `T111`
 **Scheda assemblata: modelli componenti proprietari, allineamento e vista 2D/3D** — Prima scheda assemblata proprietaria consegnata:15modelli generici revisionati, substrato realmente forato, snapshot/pick, allineamenti e spessore transazionali, persistenza9, app2D/3D e chat/MCP con Claude. Test254Swift+lettori e CAD202PASS, ponte App PASS, build e QA nativa salva/riapri/undo/redo/lotto PASS. Ballgun73modelli approssimati su84montati,11senza modello; nessuna certificazione ingombri o E5 completo. Prove e limiti in VALIDATION.md; originali invariati.
+
+### 2026-12-09 16:58 · ? · DONE `T04`
+**Undo/Redo sulla timeline** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T81 (Annulla/Ripeti veri per ogni modifica).
+
+### 2026-12-09 16:58 · ? · DONE `T05`
+**Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY)** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): lo schizzo 2D esiste in App/Sources/UI/Sketch (linea, rettangolo, cerchio, poligono, asola), lavoro svolto in T61/T77.
+
+### 2026-12-09 16:58 · ? · DONE `T06`
+**Estrusione da schizzo (profilo -> feature)** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): l'estrusione da profilo di schizzo è nel documento (Feature.extrude con profileKeys) e nel valutatore; test ExtrudeOptionsTests.
+
+### 2026-12-09 16:58 · ? · DONE `T08`
+**Booleane CSG (unione/sottrazione) su mesh** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T84 (booleane CSG BSP, Kernel/CSG.swift, CSGTests).
+
+### 2026-12-09 16:58 · ? · DONE `T09`
+**Rivoluzione (revolve) di un profilo** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): la rivoluzione esiste (Kernel/Revolve.swift, Feature.revolve, RevolveTests).
+
+### 2026-12-09 16:58 · ? · DONE `T10`
+**Export 3MF (zip + model XML in mm)** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): l'export 3MF esiste (ThreeMFExporter.swift, ThreeMFTests, Tests/ThreeMF).
+
+### 2026-12-09 16:58 · ? · DONE `T15`
+**Modello schizzo nel core (entità, profili chiusi, vincoli base)** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): il modello di schizzo è nel core (CADCore/Sketch: modello, vincoli, modifica; SketchTests, SketchConstraintTests, SketchEditTests).
+
+### 2026-12-09 16:58 · ? · DONE `T45`
+**UX selezione CAD di facce-spigoli e riferimenti per istanza** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T72 e T76 (selezione facce e spigoli collegata allo snapshot CADCore).
+
+### 2026-12-09 16:58 · ? · DONE `T63`
+**Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T82 (documento v2 con timeline, rollback, soppressione, migrazione; TimelineTests).
+
+### 2026-12-09 16:58 · ? · DONE `T65`
+**Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T84 (operazioni di estrusione), T85 smusso, T86 raccordo, T88 serie e specchio, T89 dividi.
+
+### 2026-12-09 16:58 · ? · DONE `T68`
+**UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione** — Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): i comandi esistono in App/Sources/UI/Features (Chamfer, Split, Pattern, PressPull...) consegnati con T84-T89; collaudo manuale in DA_PROVARE.md.

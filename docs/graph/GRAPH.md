@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-09-28 17:22. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-09 16:58. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -14,20 +14,20 @@ flowchart LR
   end
   subgraph P1["1 · Core"]
     T03["T03 · Validazione input + CADError nel core (porta test Codex)<br/><i>claude</i>"]:::todo
-    T15["T15 · Modello schizzo nel core (entità, profili chiusi, vincoli base)<br/><i>claude</i>"]:::todo
+    T15["T15 · Modello schizzo nel core (entità, profili chiusi, vincoli base)<br/><i>claude</i>"]:::done
   end
   subgraph P2["2 · App"]
-    T04["T04 · Undo/Redo sulla timeline<br/><i>claude</i>"]:::todo
-    T05["T05 · Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY)<br/><i>claude</i>"]:::todo
-    T06["T06 · Estrusione da schizzo (profilo -> feature)<br/><i>claude</i>"]:::todo
+    T04["T04 · Undo/Redo sulla timeline<br/><i>claude</i>"]:::done
+    T05["T05 · Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY)<br/><i>claude</i>"]:::done
+    T06["T06 · Estrusione da schizzo (profilo -> feature)<br/><i>claude</i>"]:::done
     T07["T07 · Viewport Metal (sostituisce SceneKit deprecato)<br/><i>claude</i>"]:::done
   end
   subgraph P3["3 · Modellazione"]
-    T08["T08 · Booleane CSG (unione/sottrazione) su mesh<br/><i>claude</i>"]:::todo
-    T09["T09 · Rivoluzione (revolve) di un profilo<br/><i>claude</i>"]:::todo
+    T08["T08 · Booleane CSG (unione/sottrazione) su mesh<br/><i>claude</i>"]:::done
+    T09["T09 · Rivoluzione (revolve) di un profilo<br/><i>claude</i>"]:::done
   end
   subgraph P4["4 · Stampa 3D"]
-    T10["T10 · Export 3MF (zip + model XML in mm)<br/><i>claude</i>"]:::todo
+    T10["T10 · Export 3MF (zip + model XML in mm)<br/><i>claude</i>"]:::done
     T11["T11 · Controllo stampabilità (chiusura, sbalzi, volume piatto)<br/><i>claude</i>"]:::todo
     T12["T12 · Piatto di stampa: appoggia, centra, dimensioni stampante<br/><i>claude</i>"]:::todo
     T21["T21 · Piatto di stampa a schermo (volume stampante, oggetto appoggiato)<br/><i>claude</i>"]:::todo
@@ -61,7 +61,7 @@ flowchart LR
   end
   subgraph P9["10 · UX CAD"]
     T40["T40 · UX parti e assiemi: browser gerarchico e componente attivo<br/><i>claude</i>"]:::todo
-    T45["T45 · UX selezione CAD di facce-spigoli e riferimenti per istanza<br/><i>claude</i>"]:::todo
+    T45["T45 · UX selezione CAD di facce-spigoli e riferimenti per istanza<br/><i>claude</i>"]:::done
     T39["T39 · UX storico parametrico: marker, edit, riordino, stati e dipendenze<br/><i>claude</i>"]:::todo
     T41["T41 · UX giunti, DOF, movimento, interferenze e distinta<br/><i>claude</i>"]:::todo
     T42["T42 · UX ambiente lamiera: regole, flange e comandi avanzati<br/><i>claude</i>"]:::todo
@@ -106,12 +106,12 @@ flowchart LR
   end
   subgraph P16["M1 · Ciclo Fusion"]
     T62["T62 · Kernel B-rep integrato (OCCT): build, link, firma in sandbox<br/><i>codex</i>"]:::blocked
-    T63["T63 · Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza<br/><i>claude</i>"]:::todo
+    T63["T63 · Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza<br/><i>claude</i>"]:::done
     T64["T64 · Schizzo persistente su piano o faccia piana + proiezione spigoli<br/><i>claude</i>"]:::done
-    T65["T65 · Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione<br/><i>claude</i>"]:::todo
+    T65["T65 · Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione<br/><i>claude</i>"]:::done
     T66["T66 · UX schizzo su faccia (camera normale, proiezione spigoli), migrazione schizzo v0<br/><i>claude</i>"]:::done
     T67["T67 · UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore<br/><i>claude</i>"]:::todo
-    T68["T68 · UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione<br/><i>claude</i>"]:::todo
+    T68["T68 · UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione<br/><i>claude</i>"]:::done
     T70["T70 · Kernel B-rep proprietario (poliedrico, metadati superficie, booleane robuste, naming persistente) — niente OCCT<br/><i>claude</i>"]:::done
     T72["T72 · UX selezione facce e spigoli: filtro Corpo/Faccia/Spigolo, hover, selezione, misure (adattatore provvisorio finché T30)<br/><i>claude</i>"]:::done
     T75["T75 · Fondazione CAD: B-rep primitive e snapshot renderer (prima consegna T70)<br/><i>codex</i>"]:::done
@@ -405,7 +405,8 @@ flowchart LR
 ## Pronti da iniziare
 
 - **T03** Validazione input + CADError nel core (porta test Codex) — suggerito: claude
-- **T63** Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza — suggerito: claude
+- **T20** Comandi, menu, scorciatoie, stati vuoti, onboarding — suggerito: claude
+- **T67** UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore — suggerito: claude
 - **T69** Verifica 3MF nei tre slicer e aggiornamento grafo sorgente — suggerito: claude
 - **T92** Elettronica E1: librerie native, import KiCad/EasyEDA e catalogo JLCPCB — suggerito: codex
 - **T93** Elettronica E2: schema gerarchico, ERC e comandi transazionali per UI e assistente — suggerito: codex
@@ -419,18 +420,18 @@ flowchart LR
 | T01 | Archiviare file Codex pre-coordinamento in archive/codex-seed | done | codex | — | archive/codex-seed<br>App/TakeoffCADApp.swift<br>App/CADDocument.swift<br>App/EditorView.swift<br>App/SketchView.swift<br>App/MetalViewport.swift<br>App/CADShaders.metal |
 | T02 | Mappa architetturale + report affidabilità | done | codex | T00 | docs/architecture<br>scripts/architecture_graph.py |
 | T03 | Validazione input + CADError nel core (porta test Codex) | todo | claude | T00, T01 | Packages/CADCore/Sources/CADCore<br>Packages/CADCore/Tests/CADCoreTests |
-| T04 | Undo/Redo sulla timeline | todo | claude | T16, T27 | App/Sources/Model |
-| T05 | Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY) | todo | claude | T16, T24, T15, T25 | App/Sources/UI/Sketch |
-| T06 | Estrusione da schizzo (profilo -> feature) | todo | claude | T05, T15, T03, T28 | App/Sources/Model<br>Packages/CADCore/Sources/CADCore/Document.swift |
+| T04 | Undo/Redo sulla timeline | done | claude | T16, T27 | App/Sources/Model |
+| T05 | Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY) | done | claude | T16, T24, T15, T25 | App/Sources/UI/Sketch |
+| T06 | Estrusione da schizzo (profilo -> feature) | done | claude | T05, T15, T03, T28 | App/Sources/Model<br>Packages/CADCore/Sources/CADCore/Document.swift |
 | T07 | Viewport Metal (sostituisce SceneKit deprecato) | done | claude | T16 | App/Sources/UI/Viewport<br>App/Sources/UI/Workspace/WorkspaceView.swift |
-| T08 | Booleane CSG (unione/sottrazione) su mesh | todo | claude | T03, T70, T28 | Packages/CADCore/Sources/CADCore/CSG.swift<br>Packages/CADCore/Tests/CADCoreTests/CSGTests.swift |
-| T09 | Rivoluzione (revolve) di un profilo | todo | claude | T03, T70, T28 | Packages/CADCore/Sources/CADCore/Revolve.swift<br>Packages/CADCore/Tests/CADCoreTests/RevolveTests.swift |
-| T10 | Export 3MF (zip + model XML in mm) | todo | claude | T03, T27, T59 | Packages/CADCore/Sources/CADCore/ThreeMF.swift<br>Packages/CADCore/Tests/CADCoreTests/ThreeMFTests.swift |
+| T08 | Booleane CSG (unione/sottrazione) su mesh | done | claude | T03, T70, T28 | Packages/CADCore/Sources/CADCore/CSG.swift<br>Packages/CADCore/Tests/CADCoreTests/CSGTests.swift |
+| T09 | Rivoluzione (revolve) di un profilo | done | claude | T03, T70, T28 | Packages/CADCore/Sources/CADCore/Revolve.swift<br>Packages/CADCore/Tests/CADCoreTests/RevolveTests.swift |
+| T10 | Export 3MF (zip + model XML in mm) | done | claude | T03, T27, T59 | Packages/CADCore/Sources/CADCore/ThreeMF.swift<br>Packages/CADCore/Tests/CADCoreTests/ThreeMFTests.swift |
 | T11 | Controllo stampabilità (chiusura, sbalzi, volume piatto) | todo | claude | T31 | Packages/CADCore/Sources/CADCore/Printability.swift |
 | T12 | Piatto di stampa: appoggia, centra, dimensioni stampante | todo | claude | T03, T27, T04 | Packages/CADCore/Sources/CADCore/Placement.swift<br>Packages/CADCore/Tests/CADCoreTests/PlacementTests.swift |
 | T13 | Script CI locale (test core + build app) | done | codex | T00 | scripts/ci.sh |
 | T14 | Release 0.1 (icona, firma, .dmg) | todo | user | T06, T20, T21, T22, T23, T13, T38, T46, T55 | App/Resources<br>project.yml |
-| T15 | Modello schizzo nel core (entità, profili chiusi, vincoli base) | todo | claude | T03, T24, T27 | Packages/CADCore/Sources/CADCore/Sketch<br>Packages/CADCore/Tests/CADCoreTests/SketchTests.swift |
+| T15 | Modello schizzo nel core (entità, profili chiusi, vincoli base) | done | claude | T03, T24, T27 | Packages/CADCore/Sources/CADCore/Sketch<br>Packages/CADCore/Tests/CADCoreTests/SketchTests.swift |
 | T16 | Separare App/Sources in Model/ (codex) e UI/ (claude) + fix build.sh | done | claude | T00 | App/Sources<br>scripts/build.sh<br>project.yml |
 | T17 | Workspace stile Fusion: toolbar a schede, browser, timeline in basso, design system | done | claude | T16 | App/Sources/UI/Workspace<br>App/Sources/UI/DesignSystem<br>App/Sources/UI/FusionTakeoffApp.swift |
 | T18 | ViewCube + navigazione camera (orbita/pan/zoom, viste standard) | done | claude | T07 | App/Sources/UI/Viewport |
@@ -445,7 +446,7 @@ flowchart LR
 | T27 | Documento v2: parti, occorrenze, ID stabili, parametri e migrazione | todo | claude | T24, T03 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T30 | Riferimenti topologici stabili e snapshot CAD per il renderer | todo | claude | T75, T27 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T40 | UX parti e assiemi: browser gerarchico e componente attivo | todo | claude | T25, T27 | App/Sources/UI |
-| T45 | UX selezione CAD di facce-spigoli e riferimenti per istanza | todo | claude | T19, T30 | App/Sources/UI |
+| T45 | UX selezione CAD di facce-spigoli e riferimenti per istanza | done | claude | T19, T30 | App/Sources/UI |
 | T28 | Motore feature parametrico: DAG, rebuild deterministico e diagnosi | todo | claude | T75, T27, T15, T30 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T29 | Storico persistente: edit session, rollback, soppressione e riordino | todo | claude | T28, T04 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
 | T31 | Modellazione parti B-rep: fori, raccordi, guscio, serie, sweep e loft | todo | claude | T28, T29, T06, T09 | Packages/CADCore<br>App/Sources/Model<br>docs/architecture/API.md |
@@ -478,12 +479,12 @@ flowchart LR
 | T60 | UX colori delle parti e comando export 3MF nel prototipo | done | claude | T59 | App/Sources/UI/Workspace<br>App/Sources/UI/Viewport/ViewportRenderer.swift<br>App/Sources/UI/FusionTakeoffApp.swift<br>App/Sources/UI/DesignSystem |
 | T61 | Schizzo v0: disegno XY (linea, rettangolo, cerchio, poligono) + Estrudi via add_extrude | done | claude | T48, T25, T07 | App/Sources/UI/Sketch<br>App/Sources/UI/Viewport<br>App/Sources/UI/Workspace |
 | T62 | Kernel B-rep integrato (OCCT): build, link, firma in sandbox | blocked | codex | T26 | Packages/Kernel |
-| T63 | Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza | todo | claude | T75 | Packages/CADCore<br>App/Sources/Model |
+| T63 | Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza | done | claude | T75 | Packages/CADCore<br>App/Sources/Model |
 | T64 | Schizzo persistente su piano o faccia piana + proiezione spigoli | done | claude | T63 | Packages/CADCore/Sources/CADCore/Sketch |
-| T65 | Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione | todo | claude | T63, T64 | Packages/CADCore/Sources/CADCore/Features |
+| T65 | Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione | done | claude | T63, T64 | Packages/CADCore/Sources/CADCore/Features |
 | T66 | UX schizzo su faccia (camera normale, proiezione spigoli), migrazione schizzo v0 | done | claude | T64, T45 | App/Sources/UI/Sketch |
 | T67 | UX timeline M1: modifica, elimina, sopprimi, marker rollback, stati errore | todo | claude | T63, T25 | App/Sources/UI/Workspace/TimelineBar.swift<br>App/Sources/UI/Timeline |
-| T68 | UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione | todo | claude | T65, T45, T25 | App/Sources/UI/Command<br>App/Sources/UI/Features |
+| T68 | UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione | done | claude | T65, T45, T25 | App/Sources/UI/Command<br>App/Sources/UI/Features |
 | T69 | Verifica 3MF nei tre slicer e aggiornamento grafo sorgente | todo | claude | T59 | docs/architecture<br>scripts/architecture_graph.py<br>docs/requirements/PRINT_3MF.md<br>Tests/ThreeMF<br>result.json |
 | T70 | Kernel B-rep proprietario (poliedrico, metadati superficie, booleane robuste, naming persistente) — niente OCCT | done | claude | T24 | Packages/CADCore/Sources/CADCore/Kernel<br>Packages/CADCore/Tests/CADCoreTests<br>App/Sources/Model<br>scripts/test-assistant-tools.sh<br>scripts/test-mcp-integration.sh<br>scripts/test-3mf.sh<br>Tests/AssistantTools/Runner.swift<br>docs/requirements/KERNEL_V1.md<br>docs/ROADMAP.md<br>docs/architecture |
 | T71 | Allineare roadmap e regole sulle dipendenze alla richiesta di Ross | done | codex | T24 | docs/ROADMAP.md<br>docs/requirements/DEPENDENCY_POLICY.md<br>docs/requirements/CAD_SCOPE_V2.md<br>docs/architecture/PROJECT.md |

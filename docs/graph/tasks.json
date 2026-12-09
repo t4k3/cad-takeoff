@@ -82,7 +82,7 @@
       "id": "T04",
       "title": "Undo/Redo sulla timeline",
       "phase": "2 · App",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -91,13 +91,17 @@
       ],
       "paths": [
         "App/Sources/Model"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T81 (Annulla/Ripeti veri per ogni modifica)."
       ]
     },
     {
       "id": "T05",
       "title": "Modalità schizzo 2D (polilinea/rettangolo/cerchio su XY)",
       "phase": "2 · App",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -108,13 +112,17 @@
       ],
       "paths": [
         "App/Sources/UI/Sketch"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): lo schizzo 2D esiste in App/Sources/UI/Sketch (linea, rettangolo, cerchio, poligono, asola), lavoro svolto in T61/T77."
       ]
     },
     {
       "id": "T06",
       "title": "Estrusione da schizzo (profilo -> feature)",
       "phase": "2 · App",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -126,6 +134,10 @@
       "paths": [
         "App/Sources/Model",
         "Packages/CADCore/Sources/CADCore/Document.swift"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): l'estrusione da profilo di schizzo è nel documento (Feature.extrude con profileKeys) e nel valutatore; test ExtrudeOptionsTests."
       ]
     },
     {
@@ -152,7 +164,7 @@
       "id": "T08",
       "title": "Booleane CSG (unione/sottrazione) su mesh",
       "phase": "3 · Modellazione",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -163,13 +175,17 @@
       "paths": [
         "Packages/CADCore/Sources/CADCore/CSG.swift",
         "Packages/CADCore/Tests/CADCoreTests/CSGTests.swift"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T84 (booleane CSG BSP, Kernel/CSG.swift, CSGTests)."
       ]
     },
     {
       "id": "T09",
       "title": "Rivoluzione (revolve) di un profilo",
       "phase": "3 · Modellazione",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -180,13 +196,17 @@
       "paths": [
         "Packages/CADCore/Sources/CADCore/Revolve.swift",
         "Packages/CADCore/Tests/CADCoreTests/RevolveTests.swift"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): la rivoluzione esiste (Kernel/Revolve.swift, Feature.revolve, RevolveTests)."
       ]
     },
     {
       "id": "T10",
       "title": "Export 3MF (zip + model XML in mm)",
       "phase": "4 · Stampa 3D",
-      "status": "todo",
+      "status": "done",
       "owner": null,
       "suggested": "claude",
       "deps": [
@@ -197,6 +217,10 @@
       "paths": [
         "Packages/CADCore/Sources/CADCore/ThreeMF.swift",
         "Packages/CADCore/Tests/CADCoreTests/ThreeMFTests.swift"
+      ],
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): l'export 3MF esiste (ThreeMFExporter.swift, ThreeMFTests, Tests/ThreeMF)."
       ]
     },
     {
@@ -276,7 +300,7 @@
       "id": "T15",
       "title": "Modello schizzo nel core (entità, profili chiusi, vincoli base)",
       "phase": "1 · Core",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T03",
         "T24",
@@ -287,7 +311,11 @@
         "Packages/CADCore/Tests/CADCoreTests/SketchTests.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): il modello di schizzo è nel core (CADCore/Sketch: modello, vincoli, modifica; SketchTests, SketchConstraintTests, SketchEditTests)."
+      ]
     },
     {
       "id": "T16",
@@ -545,7 +573,7 @@
       "id": "T45",
       "title": "UX selezione CAD di facce-spigoli e riferimenti per istanza",
       "phase": "10 · UX CAD",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T19",
         "T30"
@@ -554,7 +582,11 @@
         "App/Sources/UI"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T72 e T76 (selezione facce e spigoli collegata allo snapshot CADCore)."
+      ]
     },
     {
       "id": "T28",
@@ -1179,7 +1211,7 @@
       "id": "T63",
       "title": "Timeline parametrica M1: feature con riferimenti, rebuild, modifica/elimina/sopprimi/rollback, persistenza",
       "phase": "M1 · Ciclo Fusion",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T75"
       ],
@@ -1188,7 +1220,11 @@
         "App/Sources/Model"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T82 (documento v2 con timeline, rollback, soppressione, migrazione; TimelineTests)."
+      ]
     },
     {
       "id": "T64",
@@ -1212,7 +1248,7 @@
       "id": "T65",
       "title": "Operazioni M1: Estrudi nuovo/unisci/taglia/interseca, raccordo, smusso, specchio, dividi, piani di costruzione",
       "phase": "M1 · Ciclo Fusion",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T63",
         "T64"
@@ -1221,7 +1257,11 @@
         "Packages/CADCore/Sources/CADCore/Features"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): coperto da T84 (operazioni di estrusione), T85 smusso, T86 raccordo, T88 serie e specchio, T89 dividi."
+      ]
     },
     {
       "id": "T66",
@@ -1262,7 +1302,7 @@
       "id": "T68",
       "title": "UX comandi solidi M1: Estrudi con operazioni, Raccordo, Smusso, Specchio, Dividi, piani di costruzione",
       "phase": "M1 · Ciclo Fusion",
-      "status": "todo",
+      "status": "done",
       "deps": [
         "T65",
         "T45",
@@ -1273,7 +1313,11 @@
         "App/Sources/UI/Features"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": null,
+      "finished": "2026-12-09 16:58",
+      "notes": [
+        "2026-12-09 16:58 ?: Chiuso come superato (pulizia grafo 9/12, su decisione di Ross): i comandi esistono in App/Sources/UI/Features (Chamfer, Split, Pattern, PressPull...) consegnati con T84-T89; collaudo manuale in DA_PROVARE.md."
+      ]
     },
     {
       "id": "T69",
