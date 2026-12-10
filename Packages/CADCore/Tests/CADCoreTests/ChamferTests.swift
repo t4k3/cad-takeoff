@@ -182,6 +182,33 @@ private func roundArea(_ r: Double, _ n: Int = 16) -> Double { r * r - Double(n)
     #expect(abs((drilled - m2.volume) - expected2) < expected2 * 0.05)
 }
 
+@Test func roundsAndBevelsOnATurnedPartRemoveMaterialWhicheverWayItsAxisRuns() {
+    // A stepped pin turned about the sketch's Y: flange Ø30 × 10, pin Ø16 up to 30. The axis is
+    // the profile's own side on it, which runs down (30 → 0), or the same line drawn upwards.
+    let profile = Profile2D(points: [Vec2(0, 0), Vec2(15, 0), Vec2(15, 10), Vec2(8, 10), Vec2(8, 30), Vec2(0, 30)])
+    for (start, end) in [(Vec2(0, 30), Vec2(0, 0)), (Vec2(0, 0), Vec2(0, 30))] {
+        let pin = Feature(name: "Perno", kind: .revolve(RevolveSpec(profile: profile, axisStart: start, axisEnd: end)))
+        let whole = DesignEvaluator.evaluate(CADDocument(features: [pin]), revision: "r").bodies[0]
+        // Every flat face looks outwards: the foot down, the shoulder and the top up.
+        for f in whole.snapshot.faces {
+            guard case let .plane(o, n) = f.surface else { continue }
+            #expect(abs(n.y - (abs(o.y) < 1e-9 ? -1 : 1)) < 1e-9)
+        }
+        // The rim of the top (y = 30) and of the foot (y = 0): both convex, both lose material
+        // and neither grows past the part, as a round and as a chamfer.
+        for y in [30.0, 0.0] {
+            let rim = refs([pin], { e in e.polyline.allSatisfy { abs($0.y - y) < 1e-9 } })
+            #expect(rim.count == 1)
+            for shape in [ChamferSpec.Profile.round, .flat] {
+                let (mesh, issues, _) = chamfered([pin], ChamferSpec(edges: rim, profile: shape, distance: 1))
+                #expect(issues.isEmpty && MeshValidator.validate(mesh).isWatertight)
+                #expect(mesh.volume < whole.mesh.volume - 1)
+                #expect((mesh.bounds?.size.y ?? 99) < 30 + 1e-6)
+            }
+        }
+    }
+}
+
 @Test func roundDecodesOldChamfers() throws {
     let json = #"{"edges":[],"mode":"equalDistance","distance":1,"distance2":1,"angle":45,"flip":false}"#
     let spec = try JSONDecoder().decode(ChamferSpec.self, from: Data(json.utf8))

@@ -2180,3 +2180,12 @@ Inizio **Barra di scelta del piano di schizzo nella finestra minima (1100x732): 
 
 ### 2026-12-10 12:26 · claude · DONE `T119`
 **Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)** — Terza disposizione della barra del piano di schizzo per la finestra minima: un gruppo per riga (titolo e modo, suggerimento, piani e Annulla, Sfalsa, Inclina). Le due disposizioni larghe non cambiano. Provato nell'app a 1100x732 con i due pannelli laterali aperti.
+
+### 2026-12-10 12:40 · claude · NUOVO TASK `T120`
+Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno (dipende da —)
+
+### 2026-12-10 12:40 · claude · CLAIM `T120`
+Inizio **Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno**. File: Packages/CADCore/Sources/CADCore/Kernel/Revolve.swift, Packages/CADCore/Tests/CADCoreTests/ChamferTests.swift
+
+### 2026-12-10 12:50 · claude · DONE `T120`
+**Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno** — Le facce piane di una rivoluzione portavano tutte l'asse come normale: quella che guarda contro l'asse risultava rivolta dentro il pezzo, e raccordo e smusso sul suo bordo convesso lo trattavano da spigolo interno (aggiungevano materiale: nel collaudo un perno Ø16 raccordato R1 in cima passava da 11.090 a 11.114 cm³ e cresceva di 0.2 mm). Ora Revolve.build orienta ogni piano come i suoi poligoni. Verifiche: 207 test CADCore verdi da Xcode, compreso il nuovo roundsAndBevelsOnATurnedPartRemoveMaterialWhicheverWayItsAxisRuns; nell'app lo stesso perno raccordato dà 11.079 cm³, ingombro 30x30x30, e la tavola quota Ø14 sul piano di testa.

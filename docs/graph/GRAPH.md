@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-10 12:26. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-10 12:50. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -187,6 +187,9 @@ flowchart LR
     T117["T117 · Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista<br/><i>claude</i>"]:::done
     T118["T118 · Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi<br/><i>claude</i>"]:::done
     T119["T119 · Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)<br/><i>claude</i>"]:::done
+  end
+  subgraph P31["Collaudo 10/12"]
+    T120["T120 · Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno<br/><i>claude</i>"]:::done
   end
   T00 --> T02
   T00 --> T03
@@ -553,3 +556,4 @@ flowchart LR
 | T117 | Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
 | T118 | Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi | done | claude | — | App/Sources/UI/Workspace/BrowserPanel.swift |
 | T119 | Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
+| T120 | Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno | done | claude | — | Packages/CADCore/Sources/CADCore/Kernel/Revolve.swift<br>Packages/CADCore/Tests/CADCoreTests/ChamferTests.swift |

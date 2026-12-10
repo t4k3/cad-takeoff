@@ -2414,6 +2414,24 @@
       "notes": [
         "2026-12-10 12:26 claude: Terza disposizione della barra del piano di schizzo per la finestra minima: un gruppo per riga (titolo e modo, suggerimento, piani e Annulla, Sfalsa, Inclina). Le due disposizioni larghe non cambiano. Provato nell'app a 1100x732 con i due pannelli laterali aperti."
       ]
+    },
+    {
+      "id": "T120",
+      "title": "Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno",
+      "phase": "Collaudo 10/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/Kernel/Revolve.swift",
+        "Packages/CADCore/Tests/CADCoreTests/ChamferTests.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-10 12:40",
+      "finished": "2026-12-10 12:50",
+      "notes": [
+        "2026-12-10 12:50 claude: Le facce piane di una rivoluzione portavano tutte l'asse come normale: quella che guarda contro l'asse risultava rivolta dentro il pezzo, e raccordo e smusso sul suo bordo convesso lo trattavano da spigolo interno (aggiungevano materiale: nel collaudo un perno Ø16 raccordato R1 in cima passava da 11.090 a 11.114 cm³ e cresceva di 0.2 mm). Ora Revolve.build orienta ogni piano come i suoi poligoni. Verifiche: 207 test CADCore verdi da Xcode, compreso il nuovo roundsAndBevelsOnATurnedPartRemoveMaterialWhicheverWayItsAxisRuns; nell'app lo stesso perno raccordato dà 11.079 cm³, ingombro 30x30x30, e la tavola quota Ø14 sul piano di testa."
+      ]
     }
   ]
 }

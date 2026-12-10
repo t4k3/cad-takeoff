@@ -152,6 +152,13 @@ enum Revolve {
             }
         }
         if volume < 0 { polys = polys.map { $0.flipped(faceMap: { $0 }) } }
+        // A flat face's plane looks outwards, as its polygons now do: the shoulder that looks up
+        // the axis and the one that looks down it were both given the axis as normal, and a round
+        // or chamfer on the second took its convex rim for an inside corner (and added material).
+        for i in faces.indices {
+            guard case let .plane(o, n) = faces[i].surface, let poly = polys.first(where: { $0.face == i }) else { continue }
+            if poly.normal.dot(n) < 0 { faces[i].surface = .plane(origin: o, normal: -n) }
+        }
         return CSGSolid(polygons: polys, faces: faces)
     }
 }
