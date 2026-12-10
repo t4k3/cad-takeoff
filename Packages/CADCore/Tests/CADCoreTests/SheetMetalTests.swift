@@ -268,6 +268,33 @@ private func evaluate(_ spec: SheetMetalSpec, extra: [Feature] = []) -> (DesignE
     #expect(MeshValidator.validate(SheetMetalGeometry.flatMesh(flat)).isWatertight)
 }
 
+@Test func sketchCutsOpenOnlyTheWallsTheyGoThrough() throws {
+    // U channel, walls 2 thick: the back wall between y = 18 and 20, the front one between −20 and −18.
+    let spec = SheetMetalSpec(material: "dc01", thickness: 2, width: 100, depth: 40,
+                              flanges: [.front: SheetFlange(length: 30), .back: SheetFlange(length: 30)])
+    let build = try SheetMetalGeometry.build(spec, featureID: UUID(), folded: false)
+    // A 20 × 6 window sketched on the back wall's inner face (its normal −Y).
+    let outline = [Vec3(-10, 18, 15), Vec3(10, 18, 15), Vec3(10, 18, 21), Vec3(-10, 18, 21)]
+    // Cut 10 mm into the wall: the back wall only, on its strip (y > 0), not on the front one.
+    let into = SheetCutout(outline: outline, axis: Vec3(0, -1, 0), extent: -10 ... 0)
+    let (flat, skipped) = build.flat(adding: [], cutouts: [into])
+    #expect(skipped == 0 && flat.cutouts.count == 1)
+    #expect(flat.cutouts.first?.allSatisfy { $0.y > 0 } == true)
+    // The same, «through all» into the wall.
+    let through = SheetCutout(outline: outline, axis: Vec3(0, -1, 0), extent: -Double.infinity ... 0)
+    #expect(build.flat(adding: [], cutouts: [through]).flat.cutouts.map { $0.allSatisfy { $0.y > 0 } } == [true])
+    // Right across the channel: a window in each wall.
+    let across = SheetCutout(outline: outline, axis: Vec3(0, -1, 0), extent: -10 ... 50)
+    let both = build.flat(adding: [], cutouts: [across]).flat
+    #expect(both.cutouts.count == 2)
+    #expect(both.cutouts.contains { $0.allSatisfy { $0.y > 0 } } && both.cutouts.contains { $0.allSatisfy { $0.y < 0 } })
+    #expect(MeshValidator.validate(SheetMetalGeometry.flatMesh(both)).isWatertight)
+    // Stopping inside the channel: no wall cut, nothing on the blank.
+    let short = SheetCutout(outline: outline, axis: Vec3(0, -1, 0), extent: 0 ... 10)
+    let none = build.flat(adding: [], cutouts: [short])
+    #expect(none.skipped == 1 && none.flat.cutouts.isEmpty)
+}
+
 @Test func notchesAtTheEdgeComeOutOfTheBlank() throws {
     let spec = SheetMetalSpec(material: "dc01", thickness: 2, width: 100, depth: 40,
                               flanges: [.front: SheetFlange(length: 30), .back: SheetFlange(length: 30)])

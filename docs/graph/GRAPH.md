@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-09 17:01. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-10 10:38. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -78,6 +78,7 @@ flowchart LR
     T35["T35 · Lamiera avanzata: hem, lofted, scarichi, chiusure, conversione e Join by Bend<br/><i>claude</i>"]:::todo
     T36["T36 · Lamiera: Unfold-Refold e lavorazioni attraverso le pieghe<br/><i>claude</i>"]:::todo
     T37["T37 · Lamiera: Flat Pattern versionato, DXF e dati tavole di piega<br/><i>claude</i>"]:::todo
+    T112["T112 · Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)<br/><i>claude</i>"]:::done
   end
   subgraph P12["11 · Accettazione CAD"]
     T46["T46 · Verifica copertura completa lamiera e integrazione storico-parti-assiemi<br/><i>claude</i>"]:::todo
@@ -177,6 +178,14 @@ flowchart LR
   end
   subgraph P29["E1"]
     T106["T106 · Librerie: confronto revisioni e impatto sui componenti prima dell import<br/><i>codex</i>"]:::done
+  end
+  subgraph P30["Collaudo 9/12"]
+    T113["T113 · Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»<br/><i>claude</i>"]:::todo
+    T114["T114 · Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)<br/><i>claude</i>"]:::todo
+    T115["T115 · Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)<br/><i>claude</i>"]:::todo
+    T116["T116 · Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)<br/><i>claude</i>"]:::todo
+    T117["T117 · Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista<br/><i>claude</i>"]:::todo
+    T118["T118 · Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi<br/><i>claude</i>"]:::todo
   end
   T00 --> T02
   T00 --> T03
@@ -396,6 +405,7 @@ flowchart LR
   T108 --> T110
   T108 --> T111
   T110 --> T111
+  T79 --> T112
   classDef done fill:#2e7d32,color:#fff,stroke:#222
   classDef in_progress fill:#f9a825,color:#fff,stroke:#222
   classDef blocked fill:#c62828,color:#fff,stroke:#222
@@ -417,6 +427,12 @@ flowchart LR
 - **T93** Elettronica E2: schema gerarchico, ERC e comandi transazionali per UI e assistente — suggerito: codex
 - **T94** Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico — suggerito: codex
 - **T97** Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) — suggerito: claude
+- **T113** Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante» — suggerito: claude
+- **T114** Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo) — suggerito: claude
+- **T115** Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) — suggerito: claude
+- **T116** Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima) — suggerito: claude
+- **T117** Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista — suggerito: claude
+- **T118** Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi — suggerito: claude
 
 ## Tabella
 
@@ -534,3 +550,10 @@ flowchart LR
 | T109 | Diagnosi e collaudo salvataggio delle schede importate nella Home | done | codex | T108 | docs/electronics<br>Tests/Electronics |
 | T110 | Diagnosi e collaudo rendering Gerber della scheda importata | done | codex | T108 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics<br>build/electronics/acceptance-110 |
 | T111 | Scheda assemblata: modelli componenti proprietari, allineamento e vista 2D/3D | done | codex | T108, T110 | Packages/ElectronicsCore<br>docs/electronics<br>Tests/Electronics<br>scripts/test-electronics.sh<br>build/electronics/acceptance-111 |
+| T112 | Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta) | done | claude | T79 | Packages/CADCore/Sources/CADCore/SheetMetal<br>Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift<br>App/Sources/Model/DesignModel.swift |
+| T113 | Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante» | todo | claude | — | App/Sources/UI/Sketch/SketchCommands.swift<br>App/Sources/UI/Workspace/InspectorPanel.swift |
+| T114 | Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo) | todo | claude | — | App/Sources/Model/DesignModel+Slicers.swift<br>App/Sources/Integration/Projects/DesignModel+Files.swift |
+| T115 | Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) | todo | claude | — | App/Sources/Model/DesignModel.swift |
+| T116 | Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima) | todo | claude | — | App/Sources/UI/Command/CommandPanel.swift |
+| T117 | Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista | todo | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
+| T118 | Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi | todo | claude | — | App/Sources/UI |

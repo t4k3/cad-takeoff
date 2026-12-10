@@ -713,7 +713,8 @@ final class DesignModel {
         var lines: [(Vec3, Vec3, SheetBendDirection, Bool)] = []
         for (f, _, flat, _) in sheetParts() {
             let snap: BodySnapshot
-            if flat.holes.isEmpty {
+            // Plain blank only when nothing is cut in it: windows and slots (cut-outs) count as much as round holes.
+            if flat.holes.isEmpty && flat.cutouts.isEmpty {
                 let plate = Feature(id: f.id, name: f.name, kind: .extrude(profile: Profile2D(points: flat.outline), height: flat.thickness),
                                     position: flat.origin)
                 guard let brep = try? PrimitiveKernel.build(plate) else { continue }

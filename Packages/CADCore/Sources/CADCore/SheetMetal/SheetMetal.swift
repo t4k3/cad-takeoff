@@ -268,26 +268,36 @@ public struct SheetMetalBuild: Sendable {
         }
         for cut in cutouts {
             let axis = cut.axis.normalized
-            let mapped = cut.outline.map { layout.region(of: $0, axis: axis) }
-            let regions = Set(mapped.compactMap { $0?.region })
-            guard cut.outline.count >= 3, regions.count == 1, let region = regions.first else { skipped += 1; continue }
-            guard mapped.contains(where: { $0 == nil }) else {
-                let pts = mapped.map { $0!.point }
-                // A sketch circle (a polygon on one circle): a hole, as the laser wants it.
-                if pts.count >= 16, let fit = PrimitiveKernel.fit(pts), pts.allSatisfy({ abs(($0 - fit.c).length - fit.r) < 1e-3 * max(1, fit.r) }) {
-                    out.holes.append(.init(center: fit.c, diameter: 2 * fit.r))
-                } else {
-                    out.cutouts.append(pts)
+            // With the cut's extent known, every wall it goes right through gets its cut-out (a
+            // cut across a channel opens both walls, one into a wall only that wall); without it,
+            // the first wall on the cut's line, as before.
+            var done: Set<Int> = [], taken = false
+            repeat {
+                let mapped = cut.outline.map { layout.region(of: $0, axis: axis, extent: cut.extent, excluding: done) }
+                let regions = Set(mapped.compactMap { $0?.region })
+                guard cut.outline.count >= 3, regions.count == 1, let region = regions.first else { break }
+                done.insert(region)
+                if !mapped.contains(where: { $0 == nil }) {
+                    let pts = mapped.map { $0!.point }
+                    // A sketch circle (a polygon on one circle): a hole, as the laser wants it.
+                    if pts.count >= 16, let fit = PrimitiveKernel.fit(pts), pts.allSatisfy({ abs(($0 - fit.c).length - fit.r) < 1e-3 * max(1, fit.r) }) {
+                        out.holes.append(.init(center: fit.c, diameter: 2 * fit.r))
+                    } else {
+                        out.cutouts.append(pts)
+                    }
+                    taken = true
+                    continue
                 }
-                continue
-            }
-            // Part of it off the region: a notch, if those points fall off the blank (not on a
-            // bend or another wall). The blank's outline loses it.
-            let pts = cut.outline.compactMap { layout.region(of: $0, axis: axis, only: region)?.point }
-            guard pts.count == cut.outline.count,
-                  zip(mapped, pts).allSatisfy({ m, p in m != nil || !SketchArrangement.inside(p, out.outline) }),
-                  let notched = SheetMetalGeometry.subtract(pts, from: out.outline) else { skipped += 1; continue }
-            out.outline = notched
+                // Part of it off the region: a notch, if those points fall off the blank (not on a
+                // bend or another wall). The blank's outline loses it.
+                let pts = cut.outline.compactMap { layout.region(of: $0, axis: axis, only: region)?.point }
+                guard pts.count == cut.outline.count,
+                      zip(mapped, pts).allSatisfy({ m, p in m != nil || !SketchArrangement.inside(p, out.outline) }),
+                      let notched = SheetMetalGeometry.subtract(pts, from: out.outline) else { break }
+                out.outline = notched
+                taken = true
+            } while cut.extent != nil
+            if !taken { skipped += 1 }
         }
         return (out, skipped)
     }
@@ -299,7 +309,10 @@ public struct SheetMetalBuild: Sendable {
 public struct SheetCutout: Sendable, Equatable {
     public var outline: [Vec3]
     public var axis: Vec3
-    public init(outline: [Vec3], axis: Vec3) { self.outline = outline; self.axis = axis }
+    /// How far the cut runs along `axis` from the outline's plane (negative = against the axis);
+    /// nil when not known: then the first wall on the cut's line takes it.
+    public var extent: ClosedRange<Double>?
+    public init(outline: [Vec3], axis: Vec3, extent: ClosedRange<Double>? = nil) { self.outline = outline; self.axis = axis; self.extent = extent }
 
     /// What a cutting feature leaves through a sheet: a sketch cut's outline (and its islands),
     /// a cylinder's circle; nil for other kinds and drafted cuts.
@@ -312,7 +325,22 @@ public struct SheetCutout: Sendable, Equatable {
         default: return nil
         }
         let plane = f.placement?.plane ?? .xy
-        return outlines.map { SheetCutout(outline: $0.map { plane.world($0) + f.position }, axis: plane.normal) }
+        let run = extent(of: f)
+        return outlines.map { SheetCutout(outline: $0.map { plane.world($0) + f.position }, axis: plane.normal, extent: run) }
+    }
+
+    /// An extrusion's run along its sketch plane's normal, as the kernel builds it: from the
+    /// plane up, into the part when reversed, half each way when symmetric. «Through all» and
+    /// «up to a face» run on that way without end (the walls past the face are not told apart).
+    static func extent(of f: Feature) -> ClosedRange<Double>? {
+        guard case let .extrude(_, height) = f.kind else { return nil }
+        let reversed = f.placement?.reversed ?? false
+        if f.throughAll || f.untilFace != nil {
+            if f.symmetric { return nil }
+            return reversed ? -Double.infinity ... 0 : 0 ... Double.infinity
+        }
+        let start = f.symmetric ? -height / 2 : (reversed ? -height : 0)
+        return min(start, start + height) ... max(start, start + height)
     }
 }
 
@@ -342,11 +370,20 @@ struct SheetLayout: Sendable {
     /// k = the k-th flange's straight part). `inSheet`: the point itself must lie within the
     /// sheet's thickness (a hole centre); otherwise the cut's line along the axis is followed.
     /// `only`: that region's mapping carried on past its bounds (a notch running off the edge).
-    func region(of world: Vec3, axis: Vec3, inSheet: Bool = false, only: Int? = nil) -> (point: Vec2, region: Int)? {
+    /// `extent`: the cut's run along the axis from the point; a wall counts only when the cut
+    /// goes right through it. `excluding`: regions already taken (the next wall on the line).
+    func region(of world: Vec3, axis: Vec3, inSheet: Bool = false, only: Int? = nil,
+                extent: ClosedRange<Double>? = nil, excluding: Set<Int> = []) -> (point: Vec2, region: Int)? {
         let q = world - position
         let e = 1e-4
+        /// The cut goes through a wall whose mid-plane lies `offset` along the axis from the point.
+        func crosses(_ offset: Double) -> Bool {
+            guard let extent else { return true }
+            return extent.lowerBound <= offset - t / 2 + e && extent.upperBound >= offset + t / 2 - e
+        }
         if only == 0 { return abs(axis.z) > 0.999 ? (Vec2(q.x, q.y), 0) : nil }
-        if only == nil, abs(axis.z) > 0.999, onPlate(Vec2(q.x, q.y), within: e), !inSheet || (q.z >= -e && q.z <= t + e) {
+        if only == nil, !excluding.contains(0), abs(axis.z) > 0.999, onPlate(Vec2(q.x, q.y), within: e), !inSheet || (q.z >= -e && q.z <= t + e),
+           crosses((t / 2 - q.z) * axis.z) {
             return (Vec2(q.x, q.y), 0)
         }
         for (k, b) in flanges.enumerated() where only == nil || only == k + 1 || only == 101 + k {
@@ -364,6 +401,8 @@ struct SheetLayout: Sendable {
             let across = abs((u - mid.x) * -d.y + (w - mid.y) * d.x)
             // The flange's normal in world: perpendicular to d in the (out, z) plane.
             let normal = Vec3(out.x * -d.y, out.y * -d.y, d.x)
+            // The wall's mid-plane from the point, along the cut's axis.
+            let offset = -((u - mid.x) * -d.y + (w - mid.y) * d.x) * normal.dot(axis)
             let inBend = along2 < e
             // The lip's straight part (region 101 + k): its mid line in this section.
             if let lip = b.lip, only == nil || only == 101 + k {
@@ -377,8 +416,9 @@ struct SheetLayout: Sendable {
                 let along3 = (u - m.x) * d2.x + (w - m.y) * d2.y
                 let across3 = abs((u - m.x) * -d2.y + (w - m.y) * d2.x)
                 let normal2 = Vec3(out.x * -d2.y, out.y * -d2.y, d2.x)
-                let fits = only != nil || (s >= lip.trimStart - e && s <= span - lip.trimEnd + e && along3 >= -e && along3 <= lip.straight + e
-                                           && (!inSheet || across3 <= t / 2 + e))
+                let offset3 = -((u - m.x) * -d2.y + (w - m.y) * d2.x) * normal2.dot(axis)
+                let fits = only != nil || (!excluding.contains(101 + k) && s >= lip.trimStart - e && s <= span - lip.trimEnd + e && along3 >= -e && along3 <= lip.straight + e
+                                           && (!inSheet || across3 <= t / 2 + e) && crosses(offset3))
                 if fits, abs(normal2.dot(axis)) > 0.999 {
                     let reach = b.allowance + b.straight + lip.allowance + along3
                     return (Vec2(origin.x + along.x * s + out.x * reach, origin.y + along.y * s + out.y * reach), 101 + k)
@@ -391,7 +431,7 @@ struct SheetLayout: Sendable {
                 return (Vec2(origin.x + along.x * s + out.x * reach, origin.y + along.y * s + out.y * reach), k + 1)
             }
             guard s >= -e - (inBend ? 0 : b.extStart), s <= span + e + (inBend ? 0 : b.extEnd), along2 >= -e, along2 <= b.straight + e,
-                  !inSheet || across <= t / 2 + e, abs(normal.dot(axis)) > 0.999 else { continue }
+                  !inSheet || across <= t / 2 + e, abs(normal.dot(axis)) > 0.999, !excluding.contains(k + 1), crosses(offset) else { continue }
             let reach = b.allowance + along2
             return (Vec2(origin.x + along.x * s + out.x * reach, origin.y + along.y * s + out.y * reach), k + 1)
         }

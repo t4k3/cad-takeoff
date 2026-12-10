@@ -2087,3 +2087,36 @@ T111 QA finale documentata in VALIDATION.md: build17:09 geometria2D/3D, texture 
 
 ### 2026-12-09 17:01 · claude · NOTA
 Pulizia grafo 9/12, seconda parte. Lasciati aperti perché coperti solo in parte, con il residuo reale: T29 manca il riordino delle feature; T31 mancano sweep e loft (fori, raccordi, guscio e serie ci sono); T32 manca il solver dei gradi di libertà (componenti e giunti ci sono); T33 da verificare moto e riferimenti esterni (interferenze e distinta ci sono); T34-T37 lamiera: ci sono regola, flange, orli, scarichi, sviluppo, DXF e tavola di piega, mancano flangia a contorno, rip, lofted, conversione e Unfold-Refold completo; T54 mancano gli strumenti di schizzo per l'assistente; T69 verifica colori nella GUI di Bambu Studio non completata; T03, T11, T12, T20-T23 non iniziati o non verificabili dal codice. T26 e T62 restano bloccati perché annullati (niente OCCT). I task elettronica di Codex (T92-T96, T98) non sono stati toccati.
+
+### 2026-12-09 17:33 · claude · NUOVO TASK `T112`
+Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta) (dipende da T79)
+
+### 2026-12-09 17:33 · claude · CLAIM `T112`
+Inizio **Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)**. File: Packages/CADCore/Sources/CADCore/SheetMetal, Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift
+
+### 2026-12-10 08:50 · claude · PATHS `T112`
+**Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)** ora tocca: Packages/CADCore/Sources/CADCore/SheetMetal, Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift, App/Sources/Model/DesignModel.swift
+
+### 2026-12-10 09:40 · claude · NOTA
+T112, stato al 10/12: collaudo a mano di una lamiera a U (fronte e retro) con finestra tagliata da schizzo sulla faccia interna della parete dietro, estensione Passante. Difetto 1 (corretto e verificato nell'app): lo sviluppo e il DXF mettevano la finestra sulla parete davanti, perché SheetLayout.region prendeva la prima parete parallela sulla retta del taglio senza guardare dove il taglio arriva. Ora SheetCutout porta l'estensione del taglio lungo l'asse e ogni parete attraversata davvero riceve la sua apertura; senza estensione vale il comportamento di prima. DXF dopo la correzione: finestra a y +33.98..+41.98 (parete dietro), prima era a y negativo. Difetto 2 (corretto ma NON ancora compilato): DesignModel.flatView mostrava la piastra piena quando c'erano aperture ma nessun foro tondo. Test nuovo sketchCutsOpenOnlyTheWallsTheyGoThrough aggiunto ma NON eseguito: da qui non posso lanciare swift test. Da fare prima del done: swift test --package-path Packages/CADCore e scripts/build.sh.
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T113`
+Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante» (dipende da —)
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T114`
+Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo) (dipende da —)
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T115`
+Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) (dipende da —)
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T116`
+Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima) (dipende da —)
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T117`
+Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista (dipende da —)
+
+### 2026-12-10 09:44 · claude · NUOVO TASK `T118`
+Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi (dipende da —)
+
+### 2026-12-10 10:38 · claude · DONE `T112`
+**Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)** — SheetCutout porta l'estensione del taglio lungo l'asse: lo sviluppo apre solo le pareti attraversate davvero (prima finiva sulla prima parete parallela, cioè sulla flangia sbagliata). flatView mostra le aperture anche senza fori tondi. Verifiche del 10/12: 206 test CADCore verdi lanciati da Xcode sul pacchetto, compreso il nuovo sketchCutsOpenOnlyTheWallsTheyGoThrough; app compilata e avviata da Xcode; collaudo a mano con DXF (finestra sulla parete dietro a y +33.98..+41.98) e vista sviluppo. Non eseguito scripts/ci.sh completo (le suite a script non si possono lanciare da questa sessione).

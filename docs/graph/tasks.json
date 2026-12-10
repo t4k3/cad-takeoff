@@ -2269,6 +2269,101 @@
       "notes": [
         "2026-09-28 17:22 codex: Prima scheda assemblata proprietaria consegnata:15modelli generici revisionati, substrato realmente forato, snapshot/pick, allineamenti e spessore transazionali, persistenza9, app2D/3D e chat/MCP con Claude. Test254Swift+lettori e CAD202PASS, ponte App PASS, build e QA nativa salva/riapri/undo/redo/lotto PASS. Ballgun73modelli approssimati su84montati,11senza modello; nessuna certificazione ingombri o E5 completo. Prove e limiti in VALIDATION.md; originali invariati."
       ]
+    },
+    {
+      "id": "T112",
+      "title": "Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)",
+      "phase": "9 · Lamiera",
+      "status": "done",
+      "deps": [
+        "T79"
+      ],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/SheetMetal",
+        "Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift",
+        "App/Sources/Model/DesignModel.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-09 17:33",
+      "finished": "2026-12-10 10:38",
+      "notes": [
+        "2026-12-10 10:38 claude: SheetCutout porta l'estensione del taglio lungo l'asse: lo sviluppo apre solo le pareti attraversate davvero (prima finiva sulla prima parete parallela, cioè sulla flangia sbagliata). flatView mostra le aperture anche senza fori tondi. Verifiche del 10/12: 206 test CADCore verdi lanciati da Xcode sul pacchetto, compreso il nuovo sketchCutsOpenOnlyTheWallsTheyGoThrough; app compilata e avviata da Xcode; collaudo a mano con DXF (finestra sulla parete dietro a y +33.98..+41.98) e vista sviluppo. Non eseguito scripts/ci.sh completo (le suite a script non si possono lanciare da questa sessione)."
+      ]
+    },
+    {
+      "id": "T113",
+      "title": "Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Sketch/SketchCommands.swift",
+        "App/Sources/UI/Workspace/InspectorPanel.swift"
+      ],
+      "suggested": "claude",
+      "owner": null
+    },
+    {
+      "id": "T114",
+      "title": "Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/Model/DesignModel+Slicers.swift",
+        "App/Sources/Integration/Projects/DesignModel+Files.swift"
+      ],
+      "suggested": "claude",
+      "owner": null
+    },
+    {
+      "id": "T115",
+      "title": "Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/Model/DesignModel.swift"
+      ],
+      "suggested": "claude",
+      "owner": null
+    },
+    {
+      "id": "T116",
+      "title": "Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Command/CommandPanel.swift"
+      ],
+      "suggested": "claude",
+      "owner": null
+    },
+    {
+      "id": "T117",
+      "title": "Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Viewport/ViewportContainer.swift"
+      ],
+      "suggested": "claude",
+      "owner": null
+    },
+    {
+      "id": "T118",
+      "title": "Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi",
+      "phase": "Collaudo 9/12",
+      "status": "todo",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI"
+      ],
+      "suggested": "claude",
+      "owner": null
     }
   ]
 }
