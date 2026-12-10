@@ -2120,3 +2120,18 @@ Icona con nome vuoto: «No symbol named '' found in system symbol set» nella co
 
 ### 2026-12-10 10:38 · claude · DONE `T112`
 **Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta)** — SheetCutout porta l'estensione del taglio lungo l'asse: lo sviluppo apre solo le pareti attraversate davvero (prima finiva sulla prima parete parallela, cioè sulla flangia sbagliata). flatView mostra le aperture anche senza fori tondi. Verifiche del 10/12: 206 test CADCore verdi lanciati da Xcode sul pacchetto, compreso il nuovo sketchCutsOpenOnlyTheWallsTheyGoThrough; app compilata e avviata da Xcode; collaudo a mano con DXF (finestra sulla parete dietro a y +33.98..+41.98) e vista sviluppo. Non eseguito scripts/ci.sh completo (le suite a script non si possono lanciare da questa sessione).
+
+### 2026-12-10 10:41 · claude · CLAIM `T113`
+Inizio **Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»**. File: App/Sources/UI/Sketch/SketchCommands.swift, App/Sources/UI/Workspace/InspectorPanel.swift
+
+### 2026-12-10 10:41 · claude · CLAIM `T116`
+Inizio **Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)**. File: App/Sources/UI/Command/CommandPanel.swift
+
+### 2026-12-10 10:42 · claude · PATHS `T116`
+**Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)** ora tocca: App/Sources/UI/Command/CommandPanel.swift, App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-10 10:48 · claude · DONE `T113`
+**Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»** — Un taglio «Passante» o «Fino a faccia» non mostra più l'altezza memorizzata: nei Parametri compare «Estensione: Passante» al posto del campo Altezza, Volume/Ingombro/Triangoli dell'utensile non vengono mostrati (erano calcolati sui 10 mm digitati), e la barra di stato dice «Taglio creato (passante)». Compilato e provato nell'app sul disegno di collaudo (pannello Parametri); il messaggio di stato è compilato ma non visto dal vivo.
+
+### 2026-12-10 10:48 · claude · DONE `T116`
+**Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)** — Il pannello comando riceve dalla vista l'altezza disponibile (GeometryReader nell'overlay): i campi scorrono e titolo e OK/Annulla restano dentro la finestra. Provato nella finestra minima 1100x732 col pannello Lamiera; i clic sulla vista passano ancora (selezione del corpo).

@@ -156,7 +156,10 @@ enum SketchCommands {
                                                           seeds: own.isEmpty ? [area.seed] : own))
                     }
                 }
-                model.statusMessage = "Estrusione creata (\(fmt(height)) mm) — ⌘Z per annullare"
+                // What was made, as chosen: a through cut has no height of its own to report.
+                let extent: Int = if case let .index(i)? = f.first(where: { $0.id == "extent" })?.value { i } else { 0 }
+                let size = extent == 2 ? "passante" : (extent == 3 ? "fino a faccia" : "\(fmt(height)) mm")
+                model.statusMessage = (op == .cut ? "Taglio creato" : "Estrusione creata") + " (\(size)) — ⌘Z per annullare"
                 workspace.exitSketch()
             },
             onCancel: { finish() })

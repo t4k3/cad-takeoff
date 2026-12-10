@@ -2295,14 +2295,19 @@
       "id": "T113",
       "title": "Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Sketch/SketchCommands.swift",
         "App/Sources/UI/Workspace/InspectorPanel.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 10:41",
+      "finished": "2026-12-10 10:48",
+      "notes": [
+        "2026-12-10 10:48 claude: Un taglio «Passante» o «Fino a faccia» non mostra più l'altezza memorizzata: nei Parametri compare «Estensione: Passante» al posto del campo Altezza, Volume/Ingombro/Triangoli dell'utensile non vengono mostrati (erano calcolati sui 10 mm digitati), e la barra di stato dice «Taglio creato (passante)». Compilato e provato nell'app sul disegno di collaudo (pannello Parametri); il messaggio di stato è compilato ma non visto dal vivo."
+      ]
     },
     {
       "id": "T114",
@@ -2333,13 +2338,19 @@
       "id": "T116",
       "title": "Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
-        "App/Sources/UI/Command/CommandPanel.swift"
+        "App/Sources/UI/Command/CommandPanel.swift",
+        "App/Sources/UI/Viewport/ViewportContainer.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 10:41",
+      "finished": "2026-12-10 10:48",
+      "notes": [
+        "2026-12-10 10:48 claude: Il pannello comando riceve dalla vista l'altezza disponibile (GeometryReader nell'overlay): i campi scorrono e titolo e OK/Annulla restano dentro la finestra. Provato nella finestra minima 1100x732 col pannello Lamiera; i clic sulla vista passano ancora (selezione del corpo)."
+      ]
     },
     {
       "id": "T117",

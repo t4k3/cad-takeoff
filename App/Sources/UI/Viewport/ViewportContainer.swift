@@ -165,15 +165,19 @@ struct ViewportContainer: View {
             .padding(8)
         }
         .overlay(alignment: .topLeading) {
-            if let session = workspace.command {
-                CommandPanel(session: session) { workspace.command = nil }
-                    .padding(12)
-                    .transition(.move(edge: .leading).combined(with: .opacity))
-                    .id(session.id)
-            } else if workspace.sketch == nil {
-            Text("Trascina: orbita · ⇧ trascina / due dita: sposta · rotella / pizzica: zoom")
-                .font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.55))
-                .padding(12)
+            // The panel never grows past the viewport: its fields scroll, title and OK stay in
+            // reach (110 = title bar, buttons and margins around the fields).
+            GeometryReader { geo in
+                if let session = workspace.command {
+                    CommandPanel(session: session, maxFieldsHeight: max(120, min(560, geo.size.height - 110))) { workspace.command = nil }
+                        .padding(12)
+                        .transition(.move(edge: .leading).combined(with: .opacity))
+                        .id(session.id)
+                } else if workspace.sketch == nil {
+                    Text("Trascina: orbita · ⇧ trascina / due dita: sposta · rotella / pizzica: zoom")
+                        .font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.55))
+                        .padding(12)
+                }
             }
         }
         .animation(.easeOut(duration: 0.18), value: workspace.command?.id)

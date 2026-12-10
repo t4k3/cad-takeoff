@@ -4,6 +4,9 @@ import SwiftUI
 /// Floating command dialog over the viewport. Return = OK, Esc = Cancel.
 struct CommandPanel: View {
     @Bindable var session: CommandSession
+    /// Most height the fields may take before they scroll: the viewport's, so that the title
+    /// and OK / Annulla stay inside a small window.
+    var maxFieldsHeight: CGFloat = 560
     var onClose: () -> Void
 
     var body: some View {
@@ -32,7 +35,7 @@ struct CommandPanel: View {
                 .padding(12)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .frame(maxHeight: 560)
+            .frame(maxHeight: maxFieldsHeight)
             .fixedSize(horizontal: false, vertical: true)
 
             Divider()

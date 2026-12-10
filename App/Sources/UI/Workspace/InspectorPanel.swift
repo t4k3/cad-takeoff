@@ -39,7 +39,8 @@ struct InspectorPanel: View {
                         }
                         section("Colore") { PartColorPicker(feature: feature) }
                         section("Dimensioni") {
-                            parameters(for: $model.document.features[i].kind)
+                            parameters(for: $model.document.features[i].kind,
+                                       computedExtent: feature.throughAll ? "Passante" : (feature.untilFace != nil ? "Fino a faccia" : nil))
                             if !feature.holes.isEmpty {
                                 info(feature.holes.count == 1 ? "Foro" : "Fori", feature.holes.map(\.entitiesDescription).joined(separator: " · "))
                             }
@@ -51,17 +52,22 @@ struct InspectorPanel: View {
                         }
                         section("Proprietà") {
                             // The evaluated body (booleans, copies, components), else the feature's own mesh.
-                            let mesh = model.evaluation().bodies.first { $0.id == feature.id }?.mesh ?? feature.buildMesh()
-                            // On the true surfaces when ready (the facets' volume meanwhile, marked ≈).
-                            if let exact = model.exactVolume(of: feature.id) {
-                                info("Volume", String(format: "%.3f cm³", exact / 1000))
-                            } else {
-                                info("Volume", String(format: "≈ %.2f cm³", mesh.volume / 1000))
+                            let evaluated = model.evaluation().bodies.first { $0.id == feature.id }?.mesh
+                            let mesh = evaluated ?? feature.buildMesh()
+                            // A tool whose reach is worked out at rebuild (a through cut) has no size
+                            // of its own: the stored height would give a made-up volume and bounds.
+                            if evaluated != nil || !(feature.throughAll || feature.untilFace != nil) {
+                                // On the true surfaces when ready (the facets' volume meanwhile, marked ≈).
+                                if let exact = model.exactVolume(of: feature.id) {
+                                    info("Volume", String(format: "%.3f cm³", exact / 1000))
+                                } else {
+                                    info("Volume", String(format: "≈ %.2f cm³", mesh.volume / 1000))
+                                }
+                                if let b = mesh.bounds {
+                                    info("Ingombro", String(format: "%.1f × %.1f × %.1f mm", b.size.x, b.size.y, b.size.z))
+                                }
+                                info("Triangoli", "\(mesh.triangleCount)")
                             }
-                            if let b = mesh.bounds {
-                                info("Ingombro", String(format: "%.1f × %.1f × %.1f mm", b.size.x, b.size.y, b.size.z))
-                            }
-                            info("Triangoli", "\(mesh.triangleCount)")
                             Toggle("Visibile", isOn: $model.document.features[i].isVisible)
                                 .toggleStyle(.switch).controlSize(.small)
                         }
@@ -98,7 +104,7 @@ struct InspectorPanel: View {
     }
 
     @ViewBuilder
-    private func parameters(for kind: Binding<Feature.Kind>) -> some View {
+    private func parameters(for kind: Binding<Feature.Kind>, computedExtent: String? = nil) -> some View {
         switch kind.wrappedValue {
         case let .box(w, d, h):
             DimensionField(title: "Larghezza", value: Binding(get: { w }, set: { kind.wrappedValue = .box(width: $0, depth: d, height: h) }))
@@ -224,7 +230,12 @@ struct InspectorPanel: View {
             .controlSize(.small)
         case let .extrude(p, h):
             info("Profilo", p.entitiesDescription)
-            DimensionField(title: "Altezza", value: Binding(get: { h }, set: { kind.wrappedValue = .extrude(profile: p, height: $0) }))
+            // «Passante» and «Fino a faccia» work the height out at every rebuild: the stored one is not the part's.
+            if let computedExtent {
+                info("Estensione", computedExtent)
+            } else {
+                DimensionField(title: "Altezza", value: Binding(get: { h }, set: { kind.wrappedValue = .extrude(profile: p, height: $0) }))
+            }
         }
     }
 }
