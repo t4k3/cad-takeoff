@@ -2313,14 +2313,19 @@
       "id": "T114",
       "title": "Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
-        "App/Sources/Model/DesignModel+Slicers.swift",
-        "App/Sources/Integration/Projects/DesignModel+Files.swift"
+        "App/Sources/Model/DesignModel.swift",
+        "App/Sources/UI/FusionTakeoffApp.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:18",
+      "finished": "2026-12-10 12:22",
+      "notes": [
+        "2026-12-10 12:22 claude: STL, STEP, 3MF e Salva propongono il nome del disegno aperto (DesignModel.exportFileName, nome fornito dall'app con designName) invece di «Design». Provato: lo STEP del disegno di collaudo propone «collaudo finestra dietro». Tavola e Distinta base tengono i loro nomi."
+      ]
     },
     {
       "id": "T115",
@@ -2356,22 +2361,44 @@
       "id": "T117",
       "title": "Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Viewport/ViewportContainer.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:18",
+      "finished": "2026-12-10 12:22",
+      "notes": [
+        "2026-12-10 12:22 claude: Il testo di aiuto in alto a sinistra non compare durante la scelta del piano di schizzo. Provato nell'app."
+      ]
     },
     {
       "id": "T118",
       "title": "Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi",
       "phase": "Collaudo 9/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Workspace/BrowserPanel.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-10 12:18",
+      "finished": "2026-12-10 12:22",
+      "notes": [
+        "2026-12-10 12:22 claude: Era BrowserPanel: le righe senza freccia passavano un nome di simbolo vuoto. Ora tengono il posto con una freccia invisibile. Provato: dopo apertura del disegno, pannelli e schizzo la console di Xcode non riporta più «No symbol named ''»."
+      ]
+    },
+    {
+      "id": "T119",
+      "title": "Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)",
+      "phase": "Collaudo 9/12",
       "status": "todo",
       "deps": [],
       "paths": [
-        "App/Sources/UI"
+        "App/Sources/UI/Viewport/ViewportContainer.swift"
       ],
       "suggested": "claude",
       "owner": null

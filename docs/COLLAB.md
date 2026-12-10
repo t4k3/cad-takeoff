@@ -2135,3 +2135,30 @@ Inizio **Pannello comando in finestra piccola: il contenuto esce dal bordo e OK 
 
 ### 2026-12-10 10:48 · claude · DONE `T116`
 **Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)** — Il pannello comando riceve dalla vista l'altezza disponibile (GeometryReader nell'overlay): i campi scorrono e titolo e OK/Annulla restano dentro la finestra. Provato nella finestra minima 1100x732 col pannello Lamiera; i clic sulla vista passano ancora (selezione del corpo).
+
+### 2026-12-10 12:18 · claude · CLAIM `T114`
+Inizio **Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)**. File: App/Sources/Model/DesignModel+Slicers.swift, App/Sources/Integration/Projects/DesignModel+Files.swift
+
+### 2026-12-10 12:18 · claude · CLAIM `T117`
+Inizio **Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista**. File: App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-10 12:18 · claude · CLAIM `T118`
+Inizio **Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi**. File: App/Sources/UI
+
+### 2026-12-10 12:19 · claude · PATHS `T114`
+**Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)** ora tocca: App/Sources/Model/DesignModel.swift, App/Sources/UI/FusionTakeoffApp.swift
+
+### 2026-12-10 12:19 · claude · PATHS `T118`
+**Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi** ora tocca: App/Sources/UI/Workspace/BrowserPanel.swift
+
+### 2026-12-10 12:22 · claude · DONE `T114`
+**Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)** — STL, STEP, 3MF e Salva propongono il nome del disegno aperto (DesignModel.exportFileName, nome fornito dall'app con designName) invece di «Design». Provato: lo STEP del disegno di collaudo propone «collaudo finestra dietro». Tavola e Distinta base tengono i loro nomi.
+
+### 2026-12-10 12:22 · claude · DONE `T117`
+**Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista** — Il testo di aiuto in alto a sinistra non compare durante la scelta del piano di schizzo. Provato nell'app.
+
+### 2026-12-10 12:22 · claude · DONE `T118`
+**Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi** — Era BrowserPanel: le righe senza freccia passavano un nome di simbolo vuoto. Ora tengono il posto con una freccia invisibile. Provato: dopo apertura del disegno, pannelli e schizzo la console di Xcode non riporta più «No symbol named ''».
+
+### 2026-12-10 12:22 · claude · NUOVO TASK `T119`
+Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) (dipende da —)

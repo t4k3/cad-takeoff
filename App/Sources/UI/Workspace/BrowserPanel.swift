@@ -166,9 +166,12 @@ struct TreeRow<Accessory: View>: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: chevron ?? "")
+            // Rows without a chevron keep its place with a hidden one: an empty symbol name is
+            // logged by the system at every draw («No symbol named ''»).
+            Image(systemName: chevron ?? "chevron.right")
                 .font(.system(size: 9, weight: .bold)).foregroundStyle(Theme.Palette.textSecondary)
                 .frame(width: 10)
+                .opacity(chevron == nil ? 0 : 1)
             Image(systemName: symbol)
                 .foregroundStyle(isSelected ? Theme.Palette.accent : Theme.Palette.textSecondary)
                 .frame(width: 16)

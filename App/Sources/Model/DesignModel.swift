@@ -79,6 +79,15 @@ final class DesignModel {
     @ObservationIgnored var componentResolver: DesignEvaluator.ComponentResolver?
     /// Designs of the project library as component paths (set by the app; for the assistant).
     @ObservationIgnored var projectDesigns: (() -> [String])?
+    /// The open design's name (set by the app), for the file names the export panels propose.
+    @ObservationIgnored var designName: (() -> String)?
+
+    /// File name an export proposes: the design's own name with `ext`, «Design» without one.
+    func exportFileName(_ ext: String) -> String {
+        let name = (designName?() ?? "").replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
+            .trimmingCharacters(in: .whitespaces)
+        return (name.isEmpty ? "Design" : name) + "." + ext
+    }
     @ObservationIgnored private var cachedSnapshot: DesignSnapshot?
     @ObservationIgnored private var cachedFlat: (snapshot: DesignSnapshot, bends: [(Vec3, Vec3, SheetBendDirection, Bool)])?
     @ObservationIgnored private var cachedEvaluation: (revision: String, bodies: [DesignEvaluator.Body], issues: [DesignEvaluator.Issue])?
@@ -475,7 +484,7 @@ final class DesignModel {
     func saveWithPanel() {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [Self.ftkType]
-        panel.nameFieldStringValue = "Design.ftk"
+        panel.nameFieldStringValue = exportFileName("ftk")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try document.encoded().write(to: url)
@@ -497,7 +506,7 @@ final class DesignModel {
         guard evaluation().bodies.contains(where: \.isVisible) else { statusMessage = "Niente da esportare"; return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "stl") ?? .data]
-        panel.nameFieldStringValue = "Design.stl"
+        panel.nameFieldStringValue = exportFileName("stl")
         let quality = Self.qualityPopup(fine: exportFine)
         panel.accessoryView = quality
         guard panel.runModal() == .OK, let url = panel.url else { return }
@@ -573,7 +582,7 @@ final class DesignModel {
         guard !parts.isEmpty else { statusMessage = "Niente da esportare"; return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "step") ?? .data]
-        panel.nameFieldStringValue = "Design.step"
+        panel.nameFieldStringValue = exportFileName("step")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let name = url.deletingPathExtension().lastPathComponent
@@ -820,7 +829,7 @@ final class DesignModel {
             _ = try export3MFData(forSlicer: true)   // what is wrong shows before choosing where
             let panel = NSSavePanel()
             panel.allowedContentTypes = [UTType(filenameExtension: "3mf") ?? UTType(importedAs: "org.3mfconsortium.3mf", conformingTo: .data)]
-            panel.nameFieldStringValue = "Design.3mf"
+            panel.nameFieldStringValue = exportFileName("3mf")
             let quality = Self.qualityPopup(fine: exportFine)
             panel.accessoryView = quality
             guard panel.runModal() == .OK, let url = panel.url else { return }

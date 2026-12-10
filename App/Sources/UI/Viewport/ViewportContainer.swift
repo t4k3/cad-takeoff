@@ -173,7 +173,8 @@ struct ViewportContainer: View {
                         .padding(12)
                         .transition(.move(edge: .leading).combined(with: .opacity))
                         .id(session.id)
-                } else if workspace.sketch == nil {
+                } else if workspace.sketch == nil, !workspace.pickingSketchPlane {
+                    // Not under the sketch-plane bar, which sits over the same corner.
                     Text("Trascina: orbita · ⇧ trascina / due dita: sposta · rotella / pizzica: zoom")
                         .font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.55))
                         .padding(12)
