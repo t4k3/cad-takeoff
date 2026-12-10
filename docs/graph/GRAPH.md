@@ -190,6 +190,10 @@ flowchart LR
   end
   subgraph P31["Collaudo 10/12"]
     T120["T120 · Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno<br/><i>claude</i>"]:::done
+    T121["T121 · Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore<br/><i>claude</i>"]:::todo
+    T122["T122 · Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse)<br/><i>claude</i>"]:::todo
+    T123["T123 · Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ<br/><i>claude</i>"]:::todo
+    T124["T124 · Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo<br/><i>claude</i>"]:::todo
   end
   T00 --> T02
   T00 --> T03
@@ -431,6 +435,10 @@ flowchart LR
 - **T93** Elettronica E2: schema gerarchico, ERC e comandi transazionali per UI e assistente — suggerito: codex
 - **T94** Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico — suggerito: codex
 - **T97** Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) — suggerito: claude
+- **T121** Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore — suggerito: claude
+- **T122** Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse) — suggerito: claude
+- **T123** Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ — suggerito: claude
+- **T124** Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo — suggerito: claude
 
 ## Tabella
 
@@ -557,3 +565,7 @@ flowchart LR
 | T118 | Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi | done | claude | — | App/Sources/UI/Workspace/BrowserPanel.swift |
 | T119 | Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
 | T120 | Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno | done | claude | — | Packages/CADCore/Sources/CADCore/Kernel/Revolve.swift<br>Packages/CADCore/Tests/CADCoreTests/ChamferTests.swift |
+| T121 | Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore | todo | claude | — | App/Sources/UI/Sketch |
+| T122 | Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse) | todo | claude | — | App/Sources/UI/Sketch/SketchCommands.swift |
+| T123 | Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ | todo | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
+| T124 | Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo | todo | claude | — | App/Sources/UI/Workspace/StatusBar.swift |

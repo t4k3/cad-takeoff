@@ -2189,3 +2189,15 @@ Inizio **Raccordo e smusso su un tornito: il bordo veniva trattato come concavo 
 
 ### 2026-12-10 12:50 · claude · DONE `T120`
 **Raccordo e smusso su un tornito: il bordo veniva trattato come concavo (aggiungeva materiale) perché le facce piane della rivoluzione avevano la normale lungo l'asse e non verso l'esterno** — Le facce piane di una rivoluzione portavano tutte l'asse come normale: quella che guarda contro l'asse risultava rivolta dentro il pezzo, e raccordo e smusso sul suo bordo convesso lo trattavano da spigolo interno (aggiungevano materiale: nel collaudo un perno Ø16 raccordato R1 in cima passava da 11.090 a 11.114 cm³ e cresceva di 0.2 mm). Ora Revolve.build orienta ogni piano come i suoi poligoni. Verifiche: 207 test CADCore verdi da Xcode, compreso il nuovo roundsAndBevelsOnATurnedPartRemoveMaterialWhicheverWayItsAxisRuns; nell'app lo stesso perno raccordato dà 11.079 cm³, ingombro 30x30x30, e la tavola quota Ø14 sul piano di testa.
+
+### 2026-12-10 12:50 · claude · NUOVO TASK `T121`
+Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore (dipende da —)
+
+### 2026-12-10 12:50 · claude · NUOVO TASK `T122`
+Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse) (dipende da —)
+
+### 2026-12-10 12:50 · claude · NUOVO TASK `T123`
+Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ (dipende da —)
+
+### 2026-12-10 12:50 · claude · NUOVO TASK `T124`
+Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo (dipende da —)
