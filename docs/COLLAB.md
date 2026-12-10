@@ -2162,3 +2162,21 @@ Inizio **Icona con nome vuoto: «No symbol named '' found in system symbol set»
 
 ### 2026-12-10 12:22 · claude · NUOVO TASK `T119`
 Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) (dipende da —)
+
+### 2026-12-10 12:23 · claude · CLAIM `T115`
+Inizio **Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)**. File: App/Sources/Model/DesignModel.swift
+
+### 2026-12-10 12:23 · claude · CLAIM `T119`
+Inizio **Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)**. File: App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-10 12:23 · claude · PATHS `T115`
+**Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)** ora tocca: App/Sources/Model/DesignModel.swift, App/Sources/UI/Assistant/AssistantPanel.swift
+
+### 2026-12-10 12:25 · claude · PATHS `T115`
+**Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)** ora tocca: App/Sources/Model/DesignModel.swift, App/Sources/UI/Assistant/AssistantPanel.swift, App/Sources/UI/Home/HomeView.swift
+
+### 2026-12-10 12:26 · claude · DONE `T115`
+**Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)** — Decisione di Ross (10/12): un disegno parte vuoto, senza il corpo «Base» di esempio. Dalla Home, quando non c'è niente di aperto, il pulsante «Disegno vuoto» porta nell'area di lavoro (prima c'era «Torna a…» solo perché esisteva Base, e senza cartella progetti non si entrava più). Il suggerimento dell'assistente che parlava della base è sostituito con uno che vale su un disegno vuoto. Provato nell'app: Home, ingresso, vista vuota. Le suite a script chiamano già newDesign() e non dipendono dal corpo iniziale (verificato leggendo i runner, non eseguendoli).
+
+### 2026-12-10 12:26 · claude · DONE `T119`
+**Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)** — Terza disposizione della barra del piano di schizzo per la finestra minima: un gruppo per riga (titolo e modo, suggerimento, piani e Annulla, Sfalsa, Inclina). Le due disposizioni larghe non cambiano. Provato nell'app a 1100x732 con i due pannelli laterali aperti.

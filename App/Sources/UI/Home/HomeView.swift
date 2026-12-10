@@ -140,6 +140,12 @@ struct HomeView: View {
             } else if library.currentURL != nil || !model.document.features.isEmpty {
                 Button { library.showHome = false } label: { Label("Torna a «\(library.currentName)»", systemImage: "cube") }
                     .keyboardShortcut(.cancelAction)
+            } else {
+                // Nothing open yet (a design starts empty): the way into the workspace, also
+                // before a projects folder is chosen.
+                Button { library.showHome = false } label: { Label("Disegno vuoto", systemImage: "cube") }
+                    .keyboardShortcut(.cancelAction)
+                    .help("Apre l'area di lavoro su un disegno nuovo senza titolo")
             }
         }
         .controlSize(.regular)

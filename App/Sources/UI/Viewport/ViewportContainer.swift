@@ -761,6 +761,15 @@ struct ViewportContainer: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) { planePickerTitle; planePickerControls }
                 VStack(alignment: .leading, spacing: 6) { planePickerTitle; HStack(spacing: 8) { planePickerControls } }
+                // The smallest window (both side panels open): one group per row, nothing squeezed.
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) { planePickerHead }
+                    planePickerHintText.fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 8) { planePickerPlanes; Spacer(minLength: 0); planePickerCancel }
+                    HStack(spacing: 8) { planePickerOffset }
+                    HStack(spacing: 8) { planePickerTilt }
+                }
+                .frame(width: 262)
             }
             .padding(.horizontal, 10).padding(.vertical, 6)
             .overlayChip()
@@ -798,16 +807,22 @@ struct ViewportContainer: View {
     }
 
     @ViewBuilder private var planePickerTitle: some View {
-        HStack(spacing: 8) {
-            Label("SCHIZZO", systemImage: "pencil.and.outline").font(.system(size: 11, weight: .bold))
-                .foregroundStyle(Theme.Palette.sketch)
-            Picker("", selection: Binding(get: { workspace.planePickMode }, set: { workspace.planePickMode = $0; workspace.planePickPoints = []; workspace.planePickFace = nil })) {
-                ForEach(WorkspaceState.PlanePickMode.allCases) { Text($0.rawValue).tag($0) }
-            }
-            .labelsHidden().pickerStyle(.segmented).controlSize(.small).frame(width: 170)
-            .help("Faccia: piana, o tonda (piano tangente nel punto) · 3 punti: vertici, centri dei fori, punti medi · Medio: tra due facce parallele")
-            Text(planePickHint).font(.system(size: 11)).foregroundStyle(Theme.Palette.textSecondary)
+        HStack(spacing: 8) { planePickerHead; planePickerHintText }
+    }
+
+    /// «SCHIZZO» and how the plane is picked.
+    @ViewBuilder private var planePickerHead: some View {
+        Label("SCHIZZO", systemImage: "pencil.and.outline").font(.system(size: 11, weight: .bold))
+            .foregroundStyle(Theme.Palette.sketch)
+        Picker("", selection: Binding(get: { workspace.planePickMode }, set: { workspace.planePickMode = $0; workspace.planePickPoints = []; workspace.planePickFace = nil })) {
+            ForEach(WorkspaceState.PlanePickMode.allCases) { Text($0.rawValue).tag($0) }
         }
+        .labelsHidden().pickerStyle(.segmented).controlSize(.small).frame(width: 170)
+        .help("Faccia: piana, o tonda (piano tangente nel punto) · 3 punti: vertici, centri dei fori, punti medi · Medio: tra due facce parallele")
+    }
+
+    private var planePickerHintText: some View {
+        Text(planePickHint).font(.system(size: 11)).foregroundStyle(Theme.Palette.textSecondary)
     }
 
     private var planePickHint: String {
@@ -819,15 +834,28 @@ struct ViewportContainer: View {
     }
 
     @ViewBuilder private var planePickerControls: some View {
+        planePickerPlanes; planePickerOffset; planePickerTilt; planePickerCancel
+    }
+
+    /// The three base planes.
+    @ViewBuilder private var planePickerPlanes: some View {
         Button("XY") { workspace.enterSketch(plane: .xy) }.controlSize(.small).help("Piano di base (vista dall'alto)")
         Button("XZ") { workspace.enterSketch(plane: .xz) }.controlSize(.small).help("Piano frontale (vista di fronte)")
         Button("YZ") { workspace.enterSketch(plane: .yz) }.controlSize(.small).help("Piano laterale (vista da destra)")
+    }
+
+    /// Construction plane: the picked one moved along its normal.
+    @ViewBuilder private var planePickerOffset: some View {
         Text("Sfalsa").font(.system(size: 11)).foregroundStyle(Theme.Palette.textSecondary)
         TextField("0", value: Binding(get: { workspace.sketchPlaneOffset }, set: { workspace.sketchPlaneOffset = $0 }),
                   format: .number.precision(.fractionLength(0...2)))
             .frame(width: 54).multilineTextAlignment(.trailing).font(.system(size: 11).monospacedDigit())
             .help("Piano di costruzione: sposta il piano scelto lungo la sua normale (mm)")
         Text("mm").font(.system(size: 11)).foregroundStyle(Theme.Palette.textSecondary)
+    }
+
+    /// Inclined plane: the picked one turned about its X or Y.
+    @ViewBuilder private var planePickerTilt: some View {
         Text("Inclina").font(.system(size: 11)).foregroundStyle(Theme.Palette.textSecondary)
         TextField("0", value: Binding(get: { workspace.sketchPlaneTilt }, set: { workspace.sketchPlaneTilt = max(-180, min(180, $0)) }),
                   format: .number.precision(.fractionLength(0...2)))
@@ -838,6 +866,9 @@ struct ViewportContainer: View {
             Text("° su Y").tag(false)
         }
         .labelsHidden().pickerStyle(.segmented).controlSize(.small).frame(width: 110)
+    }
+
+    private var planePickerCancel: some View {
         Button("Annulla") { workspace.pickingSketchPlane = false }.controlSize(.small)
     }
 

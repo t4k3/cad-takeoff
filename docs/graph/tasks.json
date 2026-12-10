@@ -2331,13 +2331,20 @@
       "id": "T115",
       "title": "Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
-        "App/Sources/Model/DesignModel.swift"
+        "App/Sources/Model/DesignModel.swift",
+        "App/Sources/UI/Assistant/AssistantPanel.swift",
+        "App/Sources/UI/Home/HomeView.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:23",
+      "finished": "2026-12-10 12:26",
+      "notes": [
+        "2026-12-10 12:26 claude: Decisione di Ross (10/12): un disegno parte vuoto, senza il corpo «Base» di esempio. Dalla Home, quando non c'è niente di aperto, il pulsante «Disegno vuoto» porta nell'area di lavoro (prima c'era «Torna a…» solo perché esisteva Base, e senza cartella progetti non si entrava più). Il suggerimento dell'assistente che parlava della base è sostituito con uno che vale su un disegno vuoto. Provato nell'app: Home, ingresso, vista vuota. Le suite a script chiamano già newDesign() e non dipendono dal corpo iniziale (verificato leggendo i runner, non eseguendoli)."
+      ]
     },
     {
       "id": "T116",
@@ -2395,13 +2402,18 @@
       "id": "T119",
       "title": "Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)",
       "phase": "Collaudo 9/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Viewport/ViewportContainer.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:23",
+      "finished": "2026-12-10 12:26",
+      "notes": [
+        "2026-12-10 12:26 claude: Terza disposizione della barra del piano di schizzo per la finestra minima: un gruppo per riga (titolo e modo, suggerimento, piani e Annulla, Sfalsa, Inclina). Le due disposizioni larghe non cambiano. Provato nell'app a 1100x732 con i due pannelli laterali aperti."
+      ]
     }
   ]
 }

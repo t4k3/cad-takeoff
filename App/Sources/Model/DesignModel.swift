@@ -50,9 +50,8 @@ protocol LocalUndoTarget: AnyObject {
 @MainActor
 @Observable
 final class DesignModel {
-    var document = CADDocument(features: [
-        Feature(name: "Base", kind: .box(width: 40, depth: 30, height: 5)),
-    ]) {
+    /// A design starts empty (decision of 10/12: the sample «Base» box ended up inside the first real part).
+    var document = CADDocument() {
         didSet {
             guard document != oldValue else { return }
             designRevision = UUID().uuidString

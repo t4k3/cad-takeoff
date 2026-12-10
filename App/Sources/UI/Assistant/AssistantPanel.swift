@@ -15,7 +15,7 @@ struct AssistantPanel: View {
         "Crea una staffa a L 40×20 mm, spessore 3 mm, larga 15 mm",
         "Aggiungi un cilindro Ø10 × 25 mm al centro del piatto",
         "Quanto volume ha il pezzo e sta su un piatto 256×256?",
-        "Rendi la base più alta di 2 mm",
+        "Crea una piastra 80 × 50 × 4 mm con quattro fori M4 agli angoli",
     ]
 
     static let circuitSuggestions = [

@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-10 12:22. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-10 12:26. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -182,11 +182,11 @@ flowchart LR
   subgraph P30["Collaudo 9/12"]
     T113["T113 · Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante»<br/><i>claude</i>"]:::done
     T114["T114 · Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo)<br/><i>claude</i>"]:::done
-    T115["T115 · Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)<br/><i>claude</i>"]:::todo
+    T115["T115 · Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata)<br/><i>claude</i>"]:::done
     T116["T116 · Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima)<br/><i>claude</i>"]:::done
     T117["T117 · Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista<br/><i>claude</i>"]:::done
     T118["T118 · Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi<br/><i>claude</i>"]:::done
-    T119["T119 · Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)<br/><i>claude</i>"]:::todo
+    T119["T119 · Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili)<br/><i>claude</i>"]:::done
   end
   T00 --> T02
   T00 --> T03
@@ -428,8 +428,6 @@ flowchart LR
 - **T93** Elettronica E2: schema gerarchico, ERC e comandi transazionali per UI e assistente — suggerito: codex
 - **T94** Elettronica E3: PCB multistrato, routing interattivo, rame e DRC geometrico — suggerito: codex
 - **T97** Elettronica UX: editor librerie-schema-PCB, verifiche e chat (proposta a Claude) — suggerito: claude
-- **T115** Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) — suggerito: claude
-- **T119** Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) — suggerito: claude
 
 ## Tabella
 
@@ -550,8 +548,8 @@ flowchart LR
 | T112 | Lamiera: un taglio da schizzo si sviluppa sulle pareti che attraversa davvero (non sulla prima sulla sua retta) | done | claude | T79 | Packages/CADCore/Sources/CADCore/SheetMetal<br>Packages/CADCore/Tests/CADCoreTests/SheetMetalTests.swift<br>App/Sources/Model/DesignModel.swift |
 | T113 | Taglio passante: pannello, ingombro, volume e barra di stato mostrano l'altezza digitata (10 mm) invece di «Passante» | done | claude | — | App/Sources/UI/Sketch/SketchCommands.swift<br>App/Sources/UI/Workspace/InspectorPanel.swift |
 | T114 | Export: nome file proposto coerente (STEP, STL e 3MF propongono «Design», il DXF il nome del pezzo) | done | claude | — | App/Sources/Model/DesignModel.swift<br>App/Sources/UI/FusionTakeoffApp.swift |
-| T115 | Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) | todo | claude | — | App/Sources/Model/DesignModel.swift |
+| T115 | Disegno nuovo: decidere se parte vuoto o con il corpo «Base» 40x30x5 (oggi resta dentro la prima lamiera creata) | done | claude | — | App/Sources/Model/DesignModel.swift<br>App/Sources/UI/Assistant/AssistantPanel.swift<br>App/Sources/UI/Home/HomeView.swift |
 | T116 | Pannello comando in finestra piccola: il contenuto esce dal bordo e OK non si raggiunge (serve scorrimento o altezza massima) | done | claude | — | App/Sources/UI/Command/CommandPanel.swift<br>App/Sources/UI/Viewport/ViewportContainer.swift |
 | T117 | Barra di scelta del piano di schizzo sovrapposta al testo di aiuto in alto nella vista | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
 | T118 | Icona con nome vuoto: «No symbol named '' found in system symbol set» nella console all'avvio e nei comandi | done | claude | — | App/Sources/UI/Workspace/BrowserPanel.swift |
-| T119 | Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) | todo | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
+| T119 | Barra di scelta del piano di schizzo nella finestra minima (1100x732): i controlli non entrano nemmeno su due righe e vengono schiacciati (XY/XZ/YZ, Sfalsa, Inclina, Annulla illeggibili) | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
