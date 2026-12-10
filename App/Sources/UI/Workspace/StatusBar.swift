@@ -35,9 +35,15 @@ struct StatusBar: View {
                 Text(model.statusMessage).lineLimit(1)
                 Spacer()
                 let stats = model.stats()
+                // The volume the Parametri panel gives: on the true surfaces once every visible
+                // body's is known for this revision, the facets' meanwhile.
+                let visible = model.evaluation().bodies.filter(\.isVisible)
+                let exact = visible.compactMap { model.exactVolume(of: $0.id) }
+                let volume = !visible.isEmpty && exact.count == visible.count ? exact.reduce(0, +) : stats.volume
                 Label("\(stats.bodies) corpi", systemImage: "shippingbox")
                 Label("\(stats.triangles) triangoli", systemImage: "triangle")
-                Label(String(format: "%.2f cm³", stats.volume / 1000), systemImage: "cube.transparent")
+                Label(String(format: "%.2f cm³", volume / 1000), systemImage: "cube.transparent")
+                    .task(id: model.designRevision) { model.requestExactVolumes() }
                 Text("mm · Z↑")
             }
             Divider().frame(height: 12)

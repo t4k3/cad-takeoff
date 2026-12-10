@@ -285,7 +285,13 @@ extension SketchCommands {
             created.activeReference = sketch.pickedAreas.isEmpty ? "areas" : nil
             preview(created.fields)
         }
-        if axis != nil { created.activeReference = sketch.pickedAreas.isEmpty ? "areas" : nil }
+        if axis != nil {
+            created.activeReference = sketch.pickedAreas.isEmpty ? "areas" : nil
+        } else if !sketch.pickedAreas.isEmpty {
+            // The areas are already chosen: the next click is the axis line (on «Profili» it
+            // would take the area away instead).
+            created.activeReference = "axis"
+        }
         preview(created.fields)
         _ = session
         workspace.viewRequest = .home

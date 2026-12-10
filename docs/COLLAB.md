@@ -2201,3 +2201,27 @@ Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ (dipende da
 
 ### 2026-12-10 12:50 · claude · NUOVO TASK `T124`
 Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo (dipende da —)
+
+### 2026-12-10 12:52 · claude · CLAIM `T121`
+Inizio **Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore**. File: App/Sources/UI/Sketch
+
+### 2026-12-10 12:52 · claude · CLAIM `T122`
+Inizio **Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse)**. File: App/Sources/UI/Sketch/SketchCommands.swift
+
+### 2026-12-10 12:52 · claude · CLAIM `T123`
+Inizio **Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ**. File: App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-10 12:52 · claude · CLAIM `T124`
+Inizio **Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo**. File: App/Sources/UI/Workspace/StatusBar.swift
+
+### 2026-12-10 13:17 · claude · DONE `T121`
+**Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore** — Quel che arrotonda a zero è zero: lettura del cursore (fmt) e campi dei punti del profilo non mostrano più «-0». Provato nell'app sul profilo del perno.
+
+### 2026-12-10 13:17 · claude · DONE `T122`
+**Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse)** — Rivoluzione: se le aree sono già scelte all'apertura il campo attivo è Asse, quindi il primo clic sulla linea sceglie l'asse. Provato nell'app.
+
+### 2026-12-10 13:17 · claude · DONE `T123`
+**Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ** — La barra dello schizzo dice «piano XZ» e «piano YZ» sui piani base; «su faccia» resta per gli altri piani (anche quelli di costruzione sfalsati o inclinati, che non sono distinguibili da una faccia). Provato su XZ.
+
+### 2026-12-10 13:17 · claude · DONE `T124`
+**Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo** — La barra di stato mostra il volume sulle superfici vere quando è noto per tutti i corpi visibili (lo richiede a ogni revisione), altrimenti quello delle faccette. Provato: 11.09 cm³ in barra e 11.090 nei Parametri.

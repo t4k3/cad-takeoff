@@ -2437,49 +2437,69 @@
       "id": "T121",
       "title": "Schizzo: gli zeri compaiono come «-0» nei campi del profilo e nella lettura del cursore",
       "phase": "Collaudo 10/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Sketch"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:52",
+      "finished": "2026-12-10 13:17",
+      "notes": [
+        "2026-12-10 13:17 claude: Quel che arrotonda a zero è zero: lettura del cursore (fmt) e campi dei punti del profilo non mostrano più «-0». Provato nell'app sul profilo del perno."
+      ]
     },
     {
       "id": "T122",
       "title": "Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse)",
       "phase": "Collaudo 10/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Sketch/SketchCommands.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:52",
+      "finished": "2026-12-10 13:17",
+      "notes": [
+        "2026-12-10 13:17 claude: Rivoluzione: se le aree sono già scelte all'apertura il campo attivo è Asse, quindi il primo clic sulla linea sceglie l'asse. Provato nell'app."
+      ]
     },
     {
       "id": "T123",
       "title": "Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ",
       "phase": "Collaudo 10/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Viewport/ViewportContainer.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:52",
+      "finished": "2026-12-10 13:17",
+      "notes": [
+        "2026-12-10 13:17 claude: La barra dello schizzo dice «piano XZ» e «piano YZ» sui piani base; «su faccia» resta per gli altri piani (anche quelli di costruzione sfalsati o inclinati, che non sono distinguibili da una faccia). Provato su XZ."
+      ]
     },
     {
       "id": "T124",
       "title": "Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo",
       "phase": "Collaudo 10/12",
-      "status": "todo",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Sources/UI/Workspace/StatusBar.swift"
       ],
       "suggested": "claude",
-      "owner": null
+      "owner": "claude",
+      "started": "2026-12-10 12:52",
+      "finished": "2026-12-10 13:17",
+      "notes": [
+        "2026-12-10 13:17 claude: La barra di stato mostra il volume sulle superfici vere quando è noto per tutti i corpi visibili (lo richiede a ogni revisione), altrimenti quello delle faccette. Provato: 11.09 cm³ in barra e 11.090 nei Parametri."
+      ]
     }
   ]
 }

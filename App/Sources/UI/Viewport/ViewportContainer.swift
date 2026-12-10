@@ -778,7 +778,8 @@ struct ViewportContainer: View {
         }
         if let sketch = workspace.sketch, workspace.command == nil {
             HStack(spacing: 8) {
-                Label("SCHIZZO · " + (sketch.sketch.plane.isXY ? "piano XY" : "su faccia"), systemImage: "pencil.and.outline")
+                Label("SCHIZZO · " + (sketch.sketch.plane.isXY ? "piano XY" : (sketch.sketch.plane == .xz ? "piano XZ" : (sketch.sketch.plane == .yz ? "piano YZ" : "su faccia"))),
+                      systemImage: "pencil.and.outline")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Theme.Palette.sketch)
                 // The hint gives way first (the button must stay reachable).

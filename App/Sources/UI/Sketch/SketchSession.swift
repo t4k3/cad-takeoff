@@ -868,7 +868,11 @@ final class SketchSession {
     }
 }
 
-func fmt(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
+func fmt(_ v: Double) -> String {
+    // What rounds to zero is zero: a hair below it (−0.0, −1e-15) would print as «-0».
+    let r = (v * 100).rounded() / 100
+    return (r == 0 ? 0 : r).formatted(.number.precision(.fractionLength(0...2)))
+}
 
 extension SketchSession: LocalUndoTarget {
     var canUndoLocally: Bool { !undoStack.isEmpty }

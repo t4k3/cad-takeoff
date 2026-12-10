@@ -192,7 +192,8 @@ private struct ShapeParameters: View {
     }
 
     private func coord(_ value: Double, _ apply: @escaping (Double) -> Void) -> some View {
-        TextField("", value: Binding(get: { value }, set: { if $0.isFinite { apply($0) } }),
+        // Shown to the thousandth: what rounds to zero there is zero, never «-0».
+        TextField("", value: Binding(get: { abs(value) < 0.0005 ? 0 : value }, set: { if $0.isFinite { apply($0) } }),
                   format: .number.precision(.fractionLength(0...3)))
             .textFieldStyle(.roundedBorder).font(Theme.Typeface.mono).multilineTextAlignment(.trailing)
     }
