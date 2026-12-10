@@ -999,7 +999,7 @@ private struct ManipulatorLabel: View {
             } else {
                 Text(Self.format(m.value)).font(.system(size: 12, weight: .semibold).monospacedDigit())
             }
-            Text("mm").font(.system(size: 10, weight: .medium)).opacity(0.8)
+            Text(m.unit).font(.system(size: 10, weight: .medium)).opacity(0.8)
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 9).padding(.vertical, 4)
@@ -1021,7 +1021,7 @@ private struct ManipulatorLabel: View {
     private func commit() {
         editing = false
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
-            .replacingOccurrences(of: "mm", with: "").trimmingCharacters(in: .whitespaces)
+            .replacingOccurrences(of: "mm", with: "").replacingOccurrences(of: "°", with: "").trimmingCharacters(in: .whitespaces)
         guard let v = Double(clean), v.isFinite else { return }
         let m = manipulator
         let next = min(max(v, m.range.lowerBound), m.range.upperBound)

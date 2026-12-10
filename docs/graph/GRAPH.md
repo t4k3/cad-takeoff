@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-10 13:17. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-10 13:37. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -194,6 +194,11 @@ flowchart LR
     T122["T122 · Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse)<br/><i>claude</i>"]:::done
     T123["T123 · Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ<br/><i>claude</i>"]:::done
     T124["T124 · Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo<br/><i>claude</i>"]:::done
+  end
+  subgraph P32["collaudo"]
+    T125["T125 · Giunto: la freccia dell'angolo mostra gradi, non mm<br/><i>claude</i>"]:::done
+    T126["T126 · Giunto: il pannello Parametri non mostra operazione, colore, posizione, volume e visibilita' che non lo riguardano<br/><i>claude</i>"]:::done
+    T127["T127 · Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato<br/><i>claude</i>"]:::done
   end
   T00 --> T02
   T00 --> T03
@@ -565,3 +570,6 @@ flowchart LR
 | T122 | Rivoluzione: con il profilo già scelto il campo attivo resta Profili, così il clic sulla linea d'asse deseleziona l'area (deve passare ad Asse) | done | claude | — | App/Sources/UI/Sketch/SketchCommands.swift |
 | T123 | Barra dello schizzo: dice «su faccia» anche sui piani base XZ e YZ | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
 | T124 | Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo | done | claude | — | App/Sources/UI/Workspace/StatusBar.swift |
+| T125 | Giunto: la freccia dell'angolo mostra gradi, non mm | done | claude | — | App/Sources/UI/Features/DistanceManipulator.swift<br>App/Sources/UI/Features/JointCommand.swift<br>App/Sources/UI/Viewport/ViewportContainer.swift |
+| T126 | Giunto: il pannello Parametri non mostra operazione, colore, posizione, volume e visibilita' che non lo riguardano | done | claude | — | App/Sources/UI/Workspace/InspectorPanel.swift |
+| T127 | Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato | done | claude | — | App/Sources/Model/DesignModel.swift<br>App/Sources/UI/Assembly/AssemblySheets.swift |

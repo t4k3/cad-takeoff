@@ -665,16 +665,19 @@ final class DesignModel {
 
     /// Bill of materials of the assembly: one row per referenced part, with quantities.
     func billOfMaterials() -> [BOMRow] {
-        var order: [String] = [], count: [String: Int] = [:]
+        var order: [String] = [], count: [String: Int] = [:], first: [String: UUID] = [:]
         for f in document.activeFeatures {
             guard case let .component(ref) = f.kind else { continue }
-            if count[ref.path] == nil { order.append(ref.path) }
+            if count[ref.path] == nil { order.append(ref.path); first[ref.path] = f.id }
             count[ref.path, default: 0] += 1
         }
         return order.map { path in
             let part = componentResolver?(path)
             let bodies = part.map { DesignEvaluator.evaluate($0, revision: "bom", components: componentResolver).bodies.filter(\.isVisible) } ?? []
-            let volume = bodies.reduce(0) { $0 + $1.mesh.volume }
+            // On the true surfaces when already computed for the inserted piece (same figure as
+            // Parametri and the status bar); the facets' volume meanwhile.
+            let exact = bodies.count == 1 ? first[path].flatMap { exactVolume(of: $0) } : nil
+            let volume = exact ?? bodies.reduce(0) { $0 + $1.mesh.volume }
             var materials: [String] = [], mass = 0.0, massKnown = false
             for f in part?.activeFeatures ?? [] {
                 guard case let .sheetMetal(spec) = f.kind, let rule = try? spec.rule() else { continue }

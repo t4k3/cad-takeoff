@@ -2225,3 +2225,30 @@ Inizio **Volume: la barra di stato mostra quello delle faccette (11.07) mentre i
 
 ### 2026-12-10 13:17 · claude · DONE `T124`
 **Volume: la barra di stato mostra quello delle faccette (11.07) mentre i Parametri quello esatto (11.090) per lo stesso pezzo** — La barra di stato mostra il volume sulle superfici vere quando è noto per tutti i corpi visibili (lo richiede a ogni revisione), altrimenti quello delle faccette. Provato: 11.09 cm³ in barra e 11.090 nei Parametri.
+
+### 2026-12-10 13:34 · claude · NUOVO TASK `T125`
+Giunto: la freccia dell'angolo mostra gradi, non mm (dipende da —)
+
+### 2026-12-10 13:34 · claude · NUOVO TASK `T126`
+Giunto: il pannello Parametri non mostra operazione, colore, posizione, volume e visibilita' che non lo riguardano (dipende da —)
+
+### 2026-12-10 13:34 · claude · NUOVO TASK `T127`
+Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato (dipende da —)
+
+### 2026-12-10 13:34 · claude · CLAIM `T125`
+Inizio **Giunto: la freccia dell'angolo mostra gradi, non mm**. File: App/Sources/UI/Features/DistanceManipulator.swift, App/Sources/UI/Features/JointCommand.swift, App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-10 13:34 · claude · CLAIM `T126`
+Inizio **Giunto: il pannello Parametri non mostra operazione, colore, posizione, volume e visibilita' che non lo riguardano**. File: App/Sources/UI/Workspace/InspectorPanel.swift
+
+### 2026-12-10 13:34 · claude · CLAIM `T127`
+Inizio **Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato**. File: App/Sources/Model/DesignModel.swift, App/Sources/UI/Assembly/AssemblySheets.swift
+
+### 2026-12-10 13:37 · claude · DONE `T125`
+**Giunto: la freccia dell'angolo mostra gradi, non mm** — completato
+
+### 2026-12-10 13:37 · claude · DONE `T126`
+**Giunto: il pannello Parametri non mostra operazione, colore, posizione, volume e visibilita' che non lo riguardano** — completato
+
+### 2026-12-10 13:37 · claude · DONE `T127`
+**Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato** — completato

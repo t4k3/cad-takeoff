@@ -20,6 +20,8 @@ struct InspectorPanel: View {
             PanelHeader("Parametri")
             if let i = model.selectedIndex {
                 let feature = model.document.features[i]
+                // A joint is a relation between two parts, not a body: no boolean, colour, place or volume.
+                let isJoint = if case .joint = feature.kind { true } else { false }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack(spacing: 8) {
@@ -30,6 +32,7 @@ struct InspectorPanel: View {
                                 Text(feature.kind.typeName).font(.caption).foregroundStyle(Theme.Palette.textSecondary)
                             }
                         }
+                        if !isJoint {
                         section("Operazione") {
                             Picker("Operazione", selection: $model.document.features[i].operation) {
                                 ForEach(BooleanOperation.allCases, id: \.self) { Text($0.label).tag($0) }
@@ -38,6 +41,7 @@ struct InspectorPanel: View {
                             .help("Nuovo corpo, oppure unisci/taglia/interseca i corpi che questo passo tocca")
                         }
                         section("Colore") { PartColorPicker(feature: feature) }
+                        }
                         section("Dimensioni") {
                             parameters(for: $model.document.features[i].kind,
                                        computedExtent: feature.throughAll ? "Passante" : (feature.untilFace != nil ? "Fino a faccia" : nil))
@@ -45,6 +49,7 @@ struct InspectorPanel: View {
                                 info(feature.holes.count == 1 ? "Foro" : "Fori", feature.holes.map(\.entitiesDescription).joined(separator: " · "))
                             }
                         }
+                        if !isJoint {
                         section("Posizione") {
                             DimensionField(title: "X", value: $model.document.features[i].position.x)
                             DimensionField(title: "Y", value: $model.document.features[i].position.y)
@@ -72,6 +77,7 @@ struct InspectorPanel: View {
                                 .toggleStyle(.switch).controlSize(.small)
                         }
                         .task(id: model.designRevision) { model.requestExactVolumes() }
+                        }
                     }
                     .padding(Theme.Metrics.pad + 2)
                 }

@@ -17,6 +17,8 @@ final class DistanceManipulator {
     var value: Double
     var range: ClosedRange<Double>
     var label: String
+    /// Unit shown after the value on the canvas (an angle arrow says "°").
+    var unit = "mm"
     var isHot = false
     /// The arrow points the way the value grows (extrusion height) instead of back out of the
     /// material (chamfer/round).

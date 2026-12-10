@@ -22,6 +22,7 @@ enum JointCommand {
         let radial = helper.cross(k).normalized, r = max(reach, 5)
         let m = DistanceManipulator(origin: origin + radial * r, inward: k.cross(radial), factor: r * .pi / 180, value: angle,
                                     range: -360...360, label: "Angolo")
+        m.unit = "°"
         m.pointsAlong = true
         m.onChange = { v in session()?.update("angle") { $0.value = .number((v * 10).rounded() / 10) } }
         return m

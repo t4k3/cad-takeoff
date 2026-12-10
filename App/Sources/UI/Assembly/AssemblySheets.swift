@@ -91,6 +91,7 @@ struct BOMSheet: View {
         }
         .padding(16)
         .frame(width: 640, height: 400)
+        .task(id: model.designRevision) { model.requestExactVolumes() }
     }
 }
 
