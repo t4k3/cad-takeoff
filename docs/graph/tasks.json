@@ -2580,6 +2580,23 @@
       "owner": "claude",
       "started": "2026-12-11 08:49",
       "finished": "2026-12-11 09:02"
+    },
+    {
+      "id": "T130",
+      "title": "Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt",
+      "phase": "Import Fusion 11/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/Import",
+        "Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift",
+        "App/Sources/Integration/Projects/ProjectLibrary.swift",
+        "App/Sources/UI/Home/HomeView.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-11 09:03",
+      "finished": "2026-12-11 09:17"
     }
   ]
 }

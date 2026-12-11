@@ -371,3 +371,38 @@ private func bracket(_ extent: F.Extent, lo: Double, hi: Double) -> FusionTimeli
     let opened = try CADDocument.decode(JSONSerialization.data(withJSONObject: json))
     #expect(opened.importDetails == text)
 }
+
+@Test func fusionSurveyOfAFolderRanksWhatKeepsBodiesAsMeshes() throws {
+    func file(_ t: FusionTimeline?, meshes: [Feature], error: String? = nil) throws -> Data {
+        var json = try #require(JSONSerialization.jsonObject(with: CADDocument(features: meshes).encoded()) as? [String: Any])
+        if let t { json["fusion"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(t)) }
+        if let error { json["fusionError"] = error }
+        return try JSONSerialization.data(withJSONObject: json)
+    }
+    let cube = try PrimitiveKernel.build(Feature(name: "c", kind: .box(width: 10, depth: 10, height: 10), position: Vec3(0, 0, 0))).mesh
+    func mesh(_ name: String, source: String = "Pezzo.f3d") -> Feature { Feature(name: name, kind: .importedMesh(ImportedMesh(mesh: cube, source: source))) }
+    func swept(_ body: String) -> FusionTimeline {
+        var f = F.Feature(type: "SweepFeature", name: "Sweep di \(body)")
+        f.bodies = [body]
+        return FusionTimeline(features: [f], bodies: [F.Body(name: body, volume: 1000, min: [-5, -5, 0], max: [5, 5, 10], mesh: 0)])
+    }
+    var survey = FusionSurvey()
+    try survey.add("a/Staffa.ftk", data: file(bracket(), meshes: []))                       // rebuilt
+    try survey.add("a/Tubo.ftk", data: file(swept("Tubo"), meshes: [mesh("Tubo")]))         // a sweep
+    try survey.add("a/Curva.ftk", data: file(swept("Curva"), meshes: [mesh("Curva")]))      // another
+    try survey.add("b/Vecchio.ftk", data: file(nil, meshes: [mesh("Corpo1")]))              // exported without history
+    try survey.add("b/Rotto.ftk", data: file(nil, meshes: [mesh("Corpo1")], error: "cronologia non letta: KeyError"))
+    try survey.add("b/Mio.ftk", data: file(nil, meshes: []))                                // drawn here: not counted
+    try survey.add("b/Scansione.ftk", data: file(nil, meshes: [mesh("Scan", source: "scan.stl")]))
+    #expect(survey.files.count == 5 && survey.native == 2 && survey.editable == 1 && survey.meshes == 4)
+    // The same reason whichever feature and body it comes from, counted once per body.
+    #expect(survey.bodyCauses == ["tipo SweepFeature non ancora convertito": 2])
+    #expect(survey.featureReasons == ["tipo SweepFeature non ancora convertito": 2])
+    #expect(FusionSurvey.reason("Combina1: corpo strumento «Utensile» non ritrovato") == "corpo strumento «…» non ritrovato")
+    #expect(FusionSurvey.reason("ricostruito con volume e ingombro giusti, ma la forma non è quella di Fusion: 31.4 mm² di superficie diversa vicino a (10.0, 10.0, 2.5)")
+            == "forma diversa da quella di Fusion dopo la ricostruzione")
+    #expect(survey.headline == "Da Fusion: 5 disegni, 1 corpi modificabili su 5 (20 %)")
+    let text = survey.text
+    #expect(text.contains("Disegni tutti modificabili: 1, in parte: 0, solo mesh: 2, senza cronologia: 2"))
+    #expect(text.contains("     2  tipo SweepFeature non ancora convertito") && text.contains("b/Rotto.ftk: solo mesh (1), cronologia non letta: KeyError"))
+}

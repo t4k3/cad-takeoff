@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-11 09:02. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-11 09:17. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -203,6 +203,7 @@ flowchart LR
   subgraph P33["Import Fusion 11/12"]
     T128["T128 · Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro<br/><i>claude</i>"]:::done
     T129["T129 · Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato<br/><i>claude</i>"]:::done
+    T130["T130 · Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt<br/><i>claude</i>"]:::done
   end
   T00 --> T02
   T00 --> T03
@@ -579,3 +580,4 @@ flowchart LR
 | T127 | Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato | done | claude | — | App/Sources/Model/DesignModel.swift<br>App/Sources/UI/Assembly/AssemblySheets.swift |
 | T128 | Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>Tests/FusionAddIn |
 | T129 | Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Sources/CADCore/Document.swift<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>App/Resources/FusionAddIn<br>App/Sources/UI/Workspace/StatusBar.swift<br>Tests/FusionAddIn |
+| T130 | Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>App/Sources/Integration/Projects/ProjectLibrary.swift<br>App/Sources/UI/Home/HomeView.swift |

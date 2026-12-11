@@ -87,6 +87,9 @@ struct HomeView: View {
                     .controlSize(.small)
                     .help("Aggiunge a Fusion il comando «Esporta per CAD Takeoff»: salva il disegno come .ftk in una cartella dei progetti, anche a ogni salvataggio")
                 Button("Importa STL/3MF…") { library.showHome = false; model.importMeshWithPanel() }.controlSize(.small)
+                Button("Rapporto import…") { library.surveyFusionImports(model: model) }
+                    .controlSize(.small)
+                    .help("Riconverte tutti i disegni venuti da Fusion nella cartella dei progetti e scrive quanti corpi sono modificabili e perché gli altri no, in classifica (rapporto-import-fusion.txt)")
                 Divider().padding(.vertical, 4)
                 Text("CAD Takeoff \(AppVersion.short)")
                     .font(.system(size: 10.5, design: .monospaced)).foregroundStyle(Theme.Palette.textSecondary)

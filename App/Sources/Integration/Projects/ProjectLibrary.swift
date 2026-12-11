@@ -367,6 +367,41 @@ final class ProjectLibrary {
         touch()
     }
 
+    /// «Rapporto import»: every design under the projects folder that came from Fusion converted
+    /// again, off the main thread; how many bodies came in editable and why the others did not,
+    /// ranked, written as rapporto-import-fusion.txt in the projects folder and shown in the Finder.
+    func surveyFusionImports(model: DesignModel) {
+        guard let root = rootURL else { model.statusMessage = "Scegli prima la cartella dei progetti"; return }
+        let all = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])?
+            .compactMap { $0 as? URL } ?? []
+        let urls = all.filter { $0.pathExtension == Self.designExtension }.sorted { $0.path < $1.path }
+        guard !urls.isEmpty else { model.statusMessage = "Rapporto import: nessun disegno nella cartella dei progetti"; return }
+        model.statusMessage = "Rapporto import: leggo \(urls.count) disegni…"
+        let prefix = root.standardizedFileURL.path + "/"
+        Task {
+            var survey = FusionSurvey()
+            for (i, url) in urls.enumerated() {
+                let path = url.standardizedFileURL.path
+                let name = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : url.lastPathComponent
+                let before = survey
+                survey = await Task.detached(priority: .userInitiated) {
+                    var next = before
+                    if let data = try? Data(contentsOf: url) { next.add(name, data: data) }
+                    return next
+                }.value
+                model.statusMessage = "Rapporto import: \(i + 1) di \(urls.count)…"
+            }
+            let out = root.appendingPathComponent("rapporto-import-fusion.txt")
+            do {
+                try survey.text.write(to: out, atomically: true, encoding: .utf8)
+                NSWorkspace.shared.activateFileViewerSelecting([out])
+                model.statusMessage = survey.headline + " · dettagli in rapporto-import-fusion.txt"
+            } catch {
+                model.statusMessage = "Rapporto import non scritto: \(error.localizedDescription)"
+            }
+        }
+    }
+
     func open(_ url: URL, model: DesignModel) {
         guard model.loading == nil else { return }
         // Already open: show its tab.

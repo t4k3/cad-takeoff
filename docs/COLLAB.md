@@ -2270,3 +2270,12 @@ Inizio **Import Fusion: rapporto completo (perche' un corpo resta mesh, note let
 
 ### 2026-12-11 09:02 · claude · DONE `T129`
 **Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato** — completato
+
+### 2026-12-11 09:03 · claude · NUOVO TASK `T130`
+Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt (dipende da —)
+
+### 2026-12-11 09:03 · claude · CLAIM `T130`
+Inizio **Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt**. File: Packages/CADCore/Sources/CADCore/Import, Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift, App/Sources/Integration/Projects/ProjectLibrary.swift, App/Sources/UI/Home/HomeView.swift
+
+### 2026-12-11 09:17 · claude · DONE `T130`
+**Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt** — completato
