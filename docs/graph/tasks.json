@@ -2545,6 +2545,41 @@
       "owner": "claude",
       "started": "2026-12-10 13:34",
       "finished": "2026-12-10 13:37"
+    },
+    {
+      "id": "T128",
+      "title": "Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro",
+      "phase": "Import Fusion 11/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/Import",
+        "Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift",
+        "Tests/FusionAddIn"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-11 08:49",
+      "finished": "2026-12-11 09:02"
+    },
+    {
+      "id": "T129",
+      "title": "Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato",
+      "phase": "Import Fusion 11/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/Import",
+        "Packages/CADCore/Sources/CADCore/Document.swift",
+        "Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift",
+        "App/Resources/FusionAddIn",
+        "App/Sources/UI/Workspace/StatusBar.swift",
+        "Tests/FusionAddIn"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-11 08:49",
+      "finished": "2026-12-11 09:02"
     }
   ]
 }

@@ -14,6 +14,10 @@ public enum FusionImport {
         public var skipped: [String] = []
         /// Converted, but not quite as in Fusion (a measured length instead of its rule…).
         public var notes: [String] = []
+        /// Why each body that came in as a mesh could not be rebuilt (body name: reasons).
+        public var causes: [String: [String]] = [:]
+        /// What the add-in could not read in Fusion.
+        public var unread: [String] = []
 
         public var summary: String {
             var s = "Da Fusion: \(editable.count) corp\(editable.count == 1 ? "o" : "i") modificabil\(editable.count == 1 ? "e" : "i")"
@@ -22,12 +26,32 @@ public enum FusionImport {
             if !notes.isEmpty { s += " · da sapere: " + notes.prefix(3).joined(separator: "; ") + (notes.count > 3 ? "…" : "") }
             return s
         }
+
+        /// Everything, one line each (the «Rapporto import» sheet; `summary` is the status line).
+        public var details: String {
+            var lines = ["Da Fusion: \(editable.count) modificabil\(editable.count == 1 ? "e" : "i"), \(meshes.count) come mesh"]
+            if !editable.isEmpty { lines += ["", "MODIFICABILI"] + editable.map { "  " + $0 } }
+            if !meshes.isEmpty {
+                lines += ["", "COME MESH"]
+                for m in meshes {
+                    lines.append("  " + m)
+                    lines += (causes[m] ?? ["nessuna feature convertita produce questo corpo"]).map { "      " + $0 }
+                }
+            }
+            if !skipped.isEmpty { lines += ["", "FEATURE NON CONVERTITE"] + skipped.map { "  " + $0 } }
+            if !notes.isEmpty { lines += ["", "CONVERTITE CON DIFFERENZE"] + notes.map { "  " + $0 } }
+            if !unread.isEmpty { lines += ["", "NON LETTE IN FUSION"] + unread.map { "  " + $0 } }
+            return lines.joined(separator: "\n")
+        }
     }
 
     /// `meshes`: the .ftk's imported-mesh steps (the bodies as Fusion made them), by index.
     public static func convert(_ t: FusionTimeline, meshes: [Feature]) -> (CADDocument, Report) {
         var report = Report()
+        report.unread = t.notes ?? []
         var doc = CADDocument()
+        // The features not converted, by the bodies Fusion says they made or changed.
+        var blame: [(body: String, reason: String)] = []
 
         // Parameters: user ones with their expressions (units dropped: mm and degrees).
         let byName = Dictionary(t.parameters.map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
@@ -81,8 +105,10 @@ public enum FusionImport {
                 }
             } catch let skip as Skip {
                 report.skipped.append("\(f.name): \(skip.reason)")
+                for body in f.bodies ?? [] { blame.append((body: body, reason: "\(f.name): \(skip.reason)")) }
             } catch {
                 report.skipped.append("\(f.name): \(error.localizedDescription)")
+                for body in f.bodies ?? [] { blame.append((body: body, reason: "\(f.name): \(error.localizedDescription)")) }
             }
         }
         for s in t.sketches { useSketch(s.id) }   // sketches no feature used, at the end
@@ -112,8 +138,21 @@ public enum FusionImport {
         // Check every body against Fusion's; the ones that differ come in as meshes.
         let built = DesignEvaluator.evaluate(doc, revision: "fusion").bodies
         var matched = Set<UUID>(), replaced = Set<Int>()
+        var differs: [String: String] = [:]
         for body in t.bodies {
-            guard let b = built.first(where: { !matched.contains($0.id) && same(body, $0.mesh) }) else { continue }
+            // Same volume and extent, and where Fusion's mesh came along the same shape: facet by
+            // facet, so a small feature that did not come in is not passed off as rebuilt.
+            let reference: Mesh? = body.mesh.flatMap { m -> Mesh? in meshes.indices.contains(m) ? meshes[m].buildMesh() : nil }
+            let candidate = built.first { b in
+                guard !matched.contains(b.id), same(body, b.mesh) else { return false }
+                guard let reference, !reference.isEmpty else { return true }
+                let d = MeshDeviation.compare(b.mesh, reference, tolerance: MeshDeviation.tolerance(for: reference))
+                if d.matches { return true }
+                let at = d.worst.map { String(format: " vicino a (%.1f, %.1f, %.1f)", $0.x, $0.y, $0.z) } ?? ""
+                differs[body.name] = String(format: "ricostruito con volume e ingombro giusti, ma la forma non è quella di Fusion: %.1f mm² di superficie diversa", d.missed) + at
+                return false
+            }
+            guard let b = candidate else { continue }
             matched.insert(b.id)
             if let i = doc.features.firstIndex(where: { $0.id == b.id }) {
                 doc.features[i].name = body.name
@@ -126,6 +165,13 @@ public enum FusionImport {
         // measure is kept too).
         let fallbacks = meshes.indices.filter { !replaced.contains($0) }.map { meshes[$0] }
         report.meshes = fallbacks.map(\.name)
+        // Why each one stayed a mesh: the features on it that were not converted (the first is
+        // usually the cause of the others), or a shape that came out different.
+        for name in report.meshes {
+            var reasons = blame.filter { name == $0.body || name.hasSuffix(" · " + $0.body) }.map(\.reason)
+            if let d = differs[name] { reasons.append(d) }
+            if !reasons.isEmpty { report.causes[name] = reasons }
+        }
         // Rebuilt bodies that match nothing are kept, hidden, to be looked at.
         for b in built where !matched.contains(b.id) {
             if let i = doc.features.firstIndex(where: { $0.id == b.id }) {

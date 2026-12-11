@@ -1,3 +1,4 @@
+import AppKit
 import CADCore
 import SwiftUI
 
@@ -5,6 +6,7 @@ struct StatusBar: View {
     @Environment(DesignModel.self) private var model
     @Environment(WorkspaceState.self) private var workspace
     @Environment(CircuitModel.self) private var circuits
+    @State private var showImportReport = false
 
     var body: some View {
         HStack(spacing: 14) {
@@ -33,6 +35,14 @@ struct StatusBar: View {
                 }
             } else {
                 Text(model.statusMessage).lineLimit(1)
+                // A design that came from Fusion: the whole report, not only the line above.
+                if let details = model.document.importDetails {
+                    Button { showImportReport = true } label: { Label("Rapporto import", systemImage: "doc.text.magnifyingglass") }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.Palette.accent)
+                        .help("Cosa è arrivato modificabile da Fusion, cosa come mesh e perché")
+                        .sheet(isPresented: $showImportReport) { ImportReportSheet(text: details) }
+                }
                 Spacer()
                 let stats = model.stats()
                 // The volume the Parametri panel gives: on the true surfaces once every visible
@@ -57,5 +67,35 @@ struct StatusBar: View {
         .padding(.horizontal, 10)
         .frame(height: Theme.Metrics.statusHeight)
         .background(Theme.Palette.panel)
+    }
+}
+
+/// «Rapporto import»: every body that came in editable, every one that stayed a mesh with the
+/// features that kept it so, what was converted differently and what Fusion could not give.
+private struct ImportReportSheet: View {
+    let text: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Rapporto import da Fusion", systemImage: "doc.text.magnifyingglass").font(.headline)
+            ScrollView {
+                Text(text)
+                    .font(.system(size: 11.5, design: .monospaced))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(minHeight: 260)
+            HStack {
+                Button("Copia") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(text, forType: .string)
+                }
+                Spacer()
+                Button("Chiudi") { dismiss() }.keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(16)
+        .frame(width: 620, height: 440)
     }
 }

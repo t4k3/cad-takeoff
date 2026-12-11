@@ -427,6 +427,8 @@ public struct CADDocument: Codable, Sendable, Equatable {
     public var drawing = DrawingAnnotations()
     /// What an import did (e.g. how much of a Fusion design came in editable); not saved.
     public var importReport: String?
+    /// The whole import report, one line each (the «Rapporto import» sheet); not saved.
+    public var importDetails: String?
 
     public init(features: [Feature] = [], sketches: [Sketch] = [], sketchLinks: [SketchLink] = []) {
         timeline = Self.orderedV1(features: features, sketches: sketches, links: sketchLinks)
@@ -557,15 +559,22 @@ public struct CADDocument: Codable, Sendable, Equatable {
     public static func decode(_ data: Data) throws -> CADDocument {
         var doc = try JSONDecoder().decode(CADDocument.self, from: data)
         struct Envelope: Decodable { let fusion: FusionTimeline? }
+        struct Failure: Decodable { let fusionError: String? }
         if let timeline = (try? JSONDecoder().decode(Envelope.self, from: data))?.fusion {
             let meshes = doc.features.filter { if case .importedMesh = $0.kind { true } else { false } }
             var (converted, report) = FusionImport.convert(timeline, meshes: meshes)
             if report.editable.isEmpty {
                 doc.importReport = report.summary
+                doc.importDetails = report.details
             } else {
                 converted.importReport = report.summary
+                converted.importDetails = report.details
                 doc = converted
             }
+        } else if let failure = (try? JSONDecoder().decode(Failure.self, from: data))?.fusionError {
+            // The add-in wrote the meshes but could not read the history: said, not hidden.
+            doc.importReport = "Da Fusion: solo mesh, cronologia non letta"
+            doc.importDetails = "Da Fusion: solo mesh\n\nCRONOLOGIA NON LETTA DALL'ADD-IN\n  " + failure
         }
         return doc
     }

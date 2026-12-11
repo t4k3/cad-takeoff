@@ -309,3 +309,65 @@ private func bracket(_ extent: F.Extent, lo: Double, hi: Double) -> FusionTimeli
     let bodies = DesignEvaluator.evaluate(thicker, revision: "t").bodies
     #expect(bodies.count == 3 && bodies.allSatisfy { abs($0.mesh.volume - 800) < 1e-6 && abs(($0.mesh.bounds?.max.z ?? 0) - 8) < 1e-9 })
 }
+
+@Test func fusionRebuiltBodyIsCheckedOnItsShapeNotOnlyVolumeAndExtent() throws {
+    let (doc, _) = FusionImport.convert(bracket(), meshes: [])
+    let rebuilt = try #require(DesignEvaluator.evaluate(doc, revision: "a").bodies.first?.mesh)
+    var t = bracket()
+    t.bodies[0].mesh = 0
+    // Fusion's mesh is the shape rebuilt: editable, the mesh dropped.
+    let same = Feature(name: "Staffa", kind: .importedMesh(ImportedMesh(mesh: rebuilt, source: "x.f3d")))
+    let (d1, r1) = FusionImport.convert(t, meshes: [same])
+    #expect(r1.editable == ["Staffa"] && r1.meshes.isEmpty, "\(r1.details)")
+    #expect(!d1.features.contains { if case .importedMesh = $0.kind { true } else { false } })
+
+    // Fusion's has one more hole, Ø2 (a feature that did not come in): 16 mm³ out of 11 700,
+    // within the volume tolerance and the same extent, yet not the same shape. The mesh stays,
+    // the rebuilt body is hidden, and the report says why.
+    var drilled = doc
+    drilled.timeline.append(TimelineItem(.feature(Feature(name: "Forellino", kind: .hole(HoleSpec(
+        centers: [Vec3(10, 10, 5)], direction: Vec3(0, 0, -1), style: .simple, fit: .manual, size: nil, diameter: 2, depth: nil))))))
+    let (bodies, issues) = DesignEvaluator.evaluate(drilled, revision: "b")
+    #expect(issues.isEmpty, "\(issues)")
+    let holed = try #require(bodies.first?.mesh)
+    #expect(abs(holed.volume - rebuilt.volume) > 10 && abs(holed.volume - rebuilt.volume) < 0.005 * rebuilt.volume)
+    let other = Feature(name: "Staffa", kind: .importedMesh(ImportedMesh(mesh: holed, source: "x.f3d")))
+    let (d2, r2) = FusionImport.convert(t, meshes: [other])
+    #expect(r2.editable.isEmpty && r2.meshes == ["Staffa"], "\(r2.details)")
+    #expect(r2.causes["Staffa"]?.contains { $0.contains("forma") } == true, "\(r2.details)")
+    #expect(d2.features.contains { $0.name.hasPrefix("⚠︎") && !$0.isVisible })
+
+    // The check itself: a missing hole is found whichever mesh has it, the same mesh matches.
+    let tol = MeshDeviation.tolerance(for: rebuilt)
+    #expect(MeshDeviation.compare(rebuilt, rebuilt, tolerance: tol).matches)
+    let d = MeshDeviation.compare(rebuilt, holed, tolerance: tol)
+    #expect(!d.matches && d.missed > 20)
+    let at = try #require(d.worst)
+    #expect(abs(at.x - 10) < 3 && abs(at.y - 10) < 3, "the difference is where the hole is: \(at)")
+}
+
+@Test func fusionReportSaysWhyABodyStayedAMeshAndWhatFusionCouldNotRead() throws {
+    let cube = try PrimitiveKernel.build(Feature(name: "c", kind: .box(width: 10, depth: 10, height: 10), position: Vec3(0, 0, 0))).mesh
+    let mesh = Feature(name: "Perno:1 · Tappo", kind: .importedMesh(ImportedMesh(mesh: cube, source: "Tappo.f3d")))
+    var loft = F.Feature(type: "LoftFeature", name: "Loft1")
+    loft.bodies = ["Tappo"]
+    var t = FusionTimeline(features: [loft], bodies: [F.Body(name: "Perno:1 · Tappo", volume: 1000, min: [-5, -5, 0], max: [5, 5, 10], mesh: 0)])
+    t.notes = ["Schizzo3: curva non letta"]
+    let (_, report) = FusionImport.convert(t, meshes: [mesh])
+    // The feature Fusion says made the body (named there without its occurrence) is its cause.
+    #expect(report.causes == ["Perno:1 · Tappo": ["Loft1: tipo LoftFeature non ancora convertito"]])
+    #expect(report.unread == ["Schizzo3: curva non letta"])
+    let text = report.details
+    #expect(text.contains("COME MESH") && text.contains("      Loft1: tipo LoftFeature") && text.contains("NON LETTE IN FUSION"))
+    // In the file: the report comes with the document, and an add-in that could not read the
+    // history at all says so instead of passing for a plain mesh design.
+    let plain = try CADDocument(features: [mesh]).encoded()
+    var json = try #require(JSONSerialization.jsonObject(with: plain) as? [String: Any])
+    json["fusionError"] = "cronologia non letta: AttributeError"
+    let failed = try CADDocument.decode(JSONSerialization.data(withJSONObject: json))
+    #expect(failed.importReport == "Da Fusion: solo mesh, cronologia non letta" && failed.importDetails?.contains("AttributeError") == true)
+    json["fusionError"] = nil
+    json["fusion"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(t))
+    let opened = try CADDocument.decode(JSONSerialization.data(withJSONObject: json))
+    #expect(opened.importDetails == text)
+}

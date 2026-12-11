@@ -61,6 +61,59 @@ def cube(x0, y0, z0, s):
     return [c for p in v for c in p], tris
 
 
+def drilled_cube():
+    """The 2 cm Base cube as Fusion would mesh it once drilled (centimetres): two counterbored
+    holes from the Z = 2 face (X 0.6 and 1.5, Y 1; head Ø0.8 × 0.2, bore Ø0.45 through), 64 sides
+    each. CAD Takeoff checks the body it rebuilds against this mesh facet by facet, so it must
+    be the real shape (geometrically closed, outward triangles)."""
+    import math
+    coords, tris = [], []
+
+    def tri(a, b, c):
+        for p in (a, b, c):
+            tris.append(len(coords) // 3)
+            coords.extend(p)
+
+    def quad(a, b, c, d):
+        tri(a, b, c)
+        tri(a, c, d)
+
+    # The four walls without holes.
+    quad((0, 0, 0), (2, 0, 0), (2, 0, 2), (0, 0, 2))      # Y = 0
+    quad((2, 2, 0), (0, 2, 0), (0, 2, 2), (2, 2, 2))      # Y = 2
+    quad((0, 2, 0), (0, 0, 0), (0, 0, 2), (0, 2, 2))      # X = 0
+    quad((2, 0, 0), (2, 2, 0), (2, 2, 2), (2, 0, 2))      # X = 2
+    # Each hole in its half of the cube (split at X = 1.05): top and bottom faces as rings from
+    # the hole's rim to the half's rectangle, then the head wall, the step and the bore wall.
+    for cx, x0, x1 in ((0.6, 0.0, 1.05), (1.5, 1.05, 2.0)):
+        cy = 1.0
+        corners = [math.atan2(y - cy, x - cx) % (2 * math.pi) for x in (x0, x1) for y in (0.0, 2.0)]
+        angles = sorted(set([2 * math.pi * k / 64 for k in range(64)] + corners))
+
+        def rim(r, z):
+            return [(cx + r * math.cos(a), cy + r * math.sin(a), z) for a in angles]
+
+        def edge(z):
+            out = []
+            for a in angles:
+                dx, dy = math.cos(a), math.sin(a)
+                t = min(((x1 if dx > 0 else x0) - cx) / dx if abs(dx) > 1e-12 else 1e9,
+                        ((2.0 if dy > 0 else 0.0) - cy) / dy if abs(dy) > 1e-12 else 1e9)
+                out.append((cx + t * dx, cy + t * dy, z))
+            return out
+        n = len(angles)
+        head_top, head_low, bore_top, bore_low = rim(0.4, 2.0), rim(0.4, 1.8), rim(0.225, 1.8), rim(0.225, 0.0)
+        top, bottom = edge(2.0), edge(0.0)
+        for i in range(n):
+            j = (i + 1) % n
+            quad(head_top[i], top[i], top[j], head_top[j])                  # Z = 2, facing up
+            quad(bore_low[j], bottom[j], bottom[i], bore_low[i])            # Z = 0, facing down
+            quad(head_top[i], head_top[j], head_low[j], head_low[i])        # head wall, facing the axis
+            quad(bore_top[i], head_low[i], head_low[j], bore_top[j])        # the step, facing up
+            quad(bore_top[i], bore_top[j], bore_low[j], bore_low[i])        # bore wall, facing the axis
+    return coords, tris
+
+
 class Body:
     def __init__(self, name, mesh, colour, visible=True):
         self.name, self.isVisible, self.isSolid = name, visible, True
@@ -156,7 +209,7 @@ timeline = Coll([types.SimpleNamespace(entity=sketch, isSuppressed=False, isRoll
                  types.SimpleNamespace(entity=hole, isSuppressed=False, isRolledBack=False),
                  types.SimpleNamespace(entity=pattern, isSuppressed=False, isRolledBack=False)])
 
-base = Body("Base", cube(0, 0, 0, 2), Colour(200, 30, 30))
+base = Body("Base", drilled_cube(), Colour(200, 30, 30))
 # The cube with its two counterbored holes (bore Ø4.5 × 18, head Ø8 × 2), in cm³.
 import math
 base.physicalProperties = types.SimpleNamespace(volume=8.0 - 2 * math.pi * (0.225 ** 2 * 1.8 + 0.4 ** 2 * 0.2))

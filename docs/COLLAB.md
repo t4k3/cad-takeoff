@@ -2252,3 +2252,21 @@ Inizio **Distinta: volume dei pezzi sulle superfici vere quando disponibile, com
 
 ### 2026-12-10 13:37 · claude · DONE `T127`
 **Distinta: volume dei pezzi sulle superfici vere quando disponibile, come inspector e barra di stato** — completato
+
+### 2026-12-11 08:49 · claude · NUOVO TASK `T128`
+Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro (dipende da —)
+
+### 2026-12-11 08:49 · claude · NUOVO TASK `T129`
+Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato (dipende da —)
+
+### 2026-12-11 08:49 · claude · CLAIM `T128`
+Inizio **Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro**. File: Packages/CADCore/Sources/CADCore/Import, Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift, Tests/FusionAddIn
+
+### 2026-12-11 08:49 · claude · CLAIM `T129`
+Inizio **Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato**. File: Packages/CADCore/Sources/CADCore/Import, Packages/CADCore/Sources/CADCore/Document.swift, Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift, App/Resources/FusionAddIn, App/Sources/UI/Workspace/StatusBar.swift, Tests/FusionAddIn
+
+### 2026-12-11 09:02 · claude · DONE `T128`
+**Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro** — completato
+
+### 2026-12-11 09:02 · claude · DONE `T129`
+**Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato** — completato

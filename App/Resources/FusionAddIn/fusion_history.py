@@ -330,6 +330,16 @@ class HistoryReader:
                     self.features.append({"type": k, "name": getattr(entity, "name", k)})
             except Exception:
                 self.notes.append("%s: %s" % (getattr(item, "name", "?"), traceback.format_exc().splitlines()[-1]))
+            # The bodies each feature made or changed, by name: CAD Takeoff says which feature
+            # kept a body from being rebuilt.
+            try:
+                made = entity.bodies if entity is not None else None
+                names = [made.item(j).name for j in range(made.count)] if made is not None else []
+                if names:
+                    for entry in self.features[count:]:
+                        entry.setdefault("bodies", names)
+            except Exception:
+                pass
             # Which component each feature belongs to (for the copies of repeated components).
             try:
                 owner = entity.parentComponent if entity is not None else None

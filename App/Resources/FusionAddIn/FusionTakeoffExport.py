@@ -23,6 +23,7 @@ CMD_ID = "FusionTakeoffExport"
 PANEL_ID = "SolidScriptsAddinsPanel"
 SETTINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
 handlers = []
+last_warning = None   # why the last export carries no history (None: it does)
 
 
 def load_settings():
@@ -138,13 +139,23 @@ def export_design(app, folder):
     if not features:
         raise RuntimeError("Nessun corpo solido visibile da esportare.")
     doc = {"version": 2, "timeline": [{"content": {"feature": {"_0": f}}, "isSuppressed": False} for f in features]}
+    # The meshes alone still make a design, but why the history is missing is written in the
+    # file (CAD Takeoff shows it) and kept for the message at the end.
+    global last_warning
+    last_warning = None
     try:
         reader = load_history()
         block = reader.history(design, rotate, entries) if reader else None
         if block:
             doc["fusion"] = block
+        elif reader is None:
+            last_warning = "fusion_history.py non trovato: reinstalla l'add-in da CAD Takeoff (Home › Installa add-in…)"
+        else:
+            last_warning = "disegno a modellazione diretta: nessuna cronologia da ricostruire"
     except Exception:
-        pass                                            # the meshes alone still make a design
+        last_warning = "cronologia non letta: " + traceback.format_exc().splitlines()[-1]
+    if last_warning:
+        doc["fusionError"] = last_warning
     safe = re.sub(r'[\\/:*?"<>|]+', "-", title).strip() or "Disegno"
     path = os.path.join(folder, safe + ".ftk")
     with open(path, "w", encoding="utf-8") as f:
@@ -177,8 +188,10 @@ class ExecuteHandler(adsk.core.CommandEventHandler):
                 settings["folder"] = folder
             save_settings(settings)
             path, count = export_design(app, folder)
-            app.userInterface.messageBox("Esportati %d corpi in:\n%s\n\nIn CAD Takeoff: Home › apri il disegno." % (count, path),
-                                         "CAD Takeoff")
+            text = "Esportati %d corpi in:\n%s\n\nIn CAD Takeoff: Home › apri il disegno." % (count, path)
+            if last_warning:
+                text += "\n\nAttenzione, solo mesh (non modificabile): " + last_warning
+            app.userInterface.messageBox(text, "CAD Takeoff")
         except Exception as error:
             app.userInterface.messageBox("Esportazione non riuscita:\n%s" % error, "CAD Takeoff")
 

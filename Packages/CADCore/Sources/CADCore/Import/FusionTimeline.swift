@@ -13,6 +13,8 @@ public struct FusionTimeline: Codable, Sendable, Equatable {
     /// Components placed more than once: rebuilt at their first placement; `copies` are the
     /// others relative to it (world, 3×4 rotation | translation, mm).
     public var components: [Component]?
+    /// What the add-in could not read in Fusion (one line each).
+    public var notes: [String]?
 
     public struct Component: Codable, Sendable, Equatable {
         public var id: String
@@ -194,6 +196,8 @@ public struct FusionTimeline: Codable, Sendable, Equatable {
         public var inputBodies: [Body]?
         /// The component the feature belongs to (nil: the root).
         public var component: String?
+        /// The bodies the feature made or changed, by name (to say why a body stayed a mesh).
+        public var bodies: [String]?
 
         public init(type: String, name: String, operation: String? = nil, profiles: [String]? = nil, extent: Extent? = nil, axis: Axis? = nil,
                     angle: Double? = nil, angleExpression: String? = nil, edges: [[[Double]]]? = nil, size: Double? = nil,

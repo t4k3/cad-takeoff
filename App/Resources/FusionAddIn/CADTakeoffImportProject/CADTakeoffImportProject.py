@@ -23,6 +23,7 @@ import struct
 import traceback
 import uuid
 
+last_warning = None   # why the last export carries no history (None: it does)
 DEFAULT_PROJECT = "025 RobotVolley"
 DEFAULT_LIBRARY = os.path.expanduser("~/Documents/DRAW")
 
@@ -121,13 +122,23 @@ def export_active(app, path, source):
     if not features:
         raise RuntimeError("nessun corpo solido visibile")
     doc = {"version": 2, "timeline": [{"content": {"feature": {"_0": f}}, "isSuppressed": False} for f in features]}
+    # The meshes alone still make a design, but why the history is missing is written in the
+    # file (CAD Takeoff shows it) and kept for the message at the end.
+    global last_warning
+    last_warning = None
     try:
         reader = load_history()
         block = reader.history(design, rotate, entries) if reader else None
         if block:
             doc["fusion"] = block
+        elif reader is None:
+            last_warning = "fusion_history.py non trovato: reinstalla l'add-in da CAD Takeoff (Home › Installa add-in…)"
+        else:
+            last_warning = "disegno a modellazione diretta: nessuna cronologia da ricostruire"
     except Exception:
-        pass
+        last_warning = "cronologia non letta: " + traceback.format_exc().splitlines()[-1]
+    if last_warning:
+        doc["fusionError"] = last_warning
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f)
@@ -240,7 +251,7 @@ def run(context):
                 document = app.documents.open(data, True)
                 count = export_active(app, path, data.name + "." + data.fileExtension)
                 exported += 1
-                log.append("esportato %s (%d corpi)" % (label, count))
+                log.append("esportato %s (%d corpi)%s" % (label, count, " SOLO MESH: " + last_warning if last_warning else ""))
             except Exception as error:
                 failed += 1
                 log.append("ERRORE    %s: %s" % (label, error))
