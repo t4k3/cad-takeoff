@@ -406,3 +406,41 @@ private func bracket(_ extent: F.Extent, lo: Double, hi: Double) -> FusionTimeli
     #expect(text.contains("Disegni tutti modificabili: 1, in parte: 0, solo mesh: 2, senza cronologia: 2"))
     #expect(text.contains("     2  tipo SweepFeature non ancora convertito") && text.contains("b/Rotto.ftk: solo mesh (1), cronologia non letta: KeyError"))
 }
+
+@Test func fusionExtrusionThatIntersectsAndRoundThatFollowsItsParameter() throws {
+    // Two 20 × 20 × 10 blocks overlapping by half in X: the second extrusion «interseca», what
+    // stays is the half they share.
+    func square(_ p: String) -> [F.Curve] {
+        (1...4).map { k in F.Curve(type: "line", id: "\(p)l\(k)", start: "\(p)\(k)", end: "\(p)\(k % 4 + 1)") }
+    }
+    let pts = [F.Point(id: "a1", x: 0, y: 0), F.Point(id: "a2", x: 20, y: 0), F.Point(id: "a3", x: 20, y: 20), F.Point(id: "a4", x: 0, y: 20)]
+    let sketch = F.Sketch(id: "S1", name: "Schizzo1", points: pts, curves: square("a"), profiles: [F.Profile(id: "PA", area: 400, min: [0, 0], max: [20, 20])])
+    let pts2 = [F.Point(id: "c1", x: 10, y: 0), F.Point(id: "c2", x: 30, y: 0), F.Point(id: "c3", x: 30, y: 20), F.Point(id: "c4", x: 10, y: 20)]
+    let sketch2 = F.Sketch(id: "S2", name: "Schizzo2", points: pts2, curves: square("c"), profiles: [F.Profile(id: "PC", area: 400, min: [10, 0], max: [30, 20])])
+    let t = FusionTimeline(sketches: [sketch, sketch2],
+                           features: [F.Feature(type: "extrude", name: "Estrusione1", operation: "newBody", profiles: ["S1/PA"], extent: F.Extent(type: "distance", distance: 10)),
+                                      F.Feature(type: "extrude", name: "Estrusione2", operation: "intersect", profiles: ["S2/PC"], extent: F.Extent(type: "distance", distance: 10))],
+                           bodies: [F.Body(name: "Corpo1", volume: 2000, min: [10, 0, 0], max: [20, 20, 10])])
+    let (_, report) = FusionImport.convert(t, meshes: [])
+    #expect(report.skipped.isEmpty && report.editable == ["Corpo1"], "\(report.details)")
+
+    // The bracket's round by a parameter: «raggio» drives it here too.
+    var b = bracket()
+    b.parameters.append(F.Parameter(name: "raggio", expression: "3 mm", value: 3, isUser: true))
+    b.features[1].sizeExpression = "raggio"
+    let (doc, r2) = FusionImport.convert(b, meshes: [])
+    #expect(r2.editable == ["Staffa"], "\(r2.details)")
+    let round = try #require(doc.features.first { if case .chamfer = $0.kind { true } else { false } })
+    #expect(round.expressions["distance"] == "raggio" && round.size("distance") == 3)
+    var bigger = doc
+    let k = try #require(bigger.parameters.firstIndex { $0.name == "raggio" })
+    bigger.parameters[k].expression = "5"
+    _ = try bigger.applyParameters()
+    #expect(bigger.features.contains { if case let .chamfer(c) = $0.kind { c.distance == 5 } else { false } })
+    #expect(DesignEvaluator.evaluate(bigger, revision: "r").issues.isEmpty)
+    // Changed by hand, the typed value wins and the expression goes (as for a height).
+    var typed = doc
+    let i = try #require(typed.features.firstIndex { $0.id == round.id })
+    typed.features[i].setSize("distance", 4)
+    #expect(typed.dropStaleExpressions() && typed.features[i].expressions["distance"] == nil)
+}

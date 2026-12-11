@@ -2597,6 +2597,38 @@
       "owner": "claude",
       "started": "2026-12-11 09:03",
       "finished": "2026-12-11 09:17"
+    },
+    {
+      "id": "T131",
+      "title": "Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)",
+      "phase": "Import Fusion 11/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "App/Resources/FusionAddIn",
+        "Tests/FusionAddIn"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-11 09:50",
+      "finished": "2026-12-11 10:54"
+    },
+    {
+      "id": "T132",
+      "title": "Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro",
+      "phase": "Import Fusion 11/12",
+      "status": "in_progress",
+      "deps": [],
+      "paths": [
+        "App/Resources/FusionAddIn",
+        "Packages/CADCore/Sources/CADCore/Import",
+        "Packages/CADCore/Sources/CADCore/Parameters.swift",
+        "Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift",
+        "Tests/FusionAddIn"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-11 09:50"
     }
   ]
 }

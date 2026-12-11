@@ -395,6 +395,7 @@ public enum FusionImport {
         case "newBody": return .newBody
         case "join": return .join
         case "cut": return .cut
+        case "intersect": return .intersect
         default: throw Skip("operazione \(text ?? "") non supportata")
         }
     }
@@ -500,7 +501,10 @@ public enum FusionImport {
             refs.append(EdgeRef(faces: e.faces, point: closest(mid, on: e.polyline)))
         }
         let spec = ChamferSpec(edges: refs, profile: f.type == "fillet" ? .round : .flat, distance: size)
-        doc.timeline.append(TimelineItem(.feature(Feature(name: f.name, kind: .chamfer(spec)))))
+        var feature = Feature(name: f.name, kind: .chamfer(spec))
+        // The radius or distance keeps following its parameter, as the extrusion's height does.
+        if let x = expression(f.sizeExpression, size) { feature.expressions["distance"] = x }
+        doc.timeline.append(TimelineItem(.feature(feature)))
     }
 
     /// A hole feature: simple, counterbored or countersunk, its sizes as Fusion gives them; the

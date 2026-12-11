@@ -2279,3 +2279,18 @@ Inizio **Import Fusion: rapporto su tutta la cartella dei progetti (corpi modifi
 
 ### 2026-12-11 09:17 · claude · DONE `T130`
 **Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt** — completato
+
+### 2026-12-11 09:50 · claude · NUOVO TASK `T131`
+Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice) (dipende da —)
+
+### 2026-12-11 09:50 · claude · NUOVO TASK `T132`
+Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro (dipende da —)
+
+### 2026-12-11 09:50 · claude · CLAIM `T131`
+Inizio **Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)**. File: App/Resources/FusionAddIn, Tests/FusionAddIn
+
+### 2026-12-11 09:50 · claude · CLAIM `T132`
+Inizio **Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro**. File: App/Resources/FusionAddIn, Packages/CADCore/Sources/CADCore/Import, Packages/CADCore/Sources/CADCore/Parameters.swift, Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift, Tests/FusionAddIn
+
+### 2026-12-11 10:54 · claude · DONE `T131`
+**Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)** — completato

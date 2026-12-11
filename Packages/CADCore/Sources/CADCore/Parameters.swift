@@ -341,6 +341,8 @@ extension Feature {
         case let (.cylinder(r, _), "radius"): r
         case let (.cylinder(_, h), "height"): h
         case let (.extrude(_, h), "height"): h
+        case let (.hole(spec), "diameter"): spec.diameter
+        case let (.chamfer(spec), "distance"): spec.distance
         default: nil
         }
     }

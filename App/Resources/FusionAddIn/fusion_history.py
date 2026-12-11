@@ -426,7 +426,10 @@ class HistoryReader:
                 entry["angle"] = 360.0
         elif k in ("FilletFeature", "ChamferFeature"):
             entry["type"] = "fillet" if k == "FilletFeature" else "chamfer"
-            edges, size = [], None
+            # The edges by size: sets of the same size are one step, every other size a step of
+            # its own before it (CAD Takeoff rounds one size per step; the finished body is
+            # checked against Fusion's, so corners that come out different are caught).
+            groups = []                               # [size, expression, edges]
             sets = f.edgeSets
             for i in range(sets.count):
                 es = sets.item(i)
@@ -434,10 +437,11 @@ class HistoryReader:
                 if param is None:
                     self.features.append({"type": kind(es), "name": f.name})
                     return
-                if size is not None and abs(length_value(param) - size) > 1e-9:
-                    self.features.append({"type": "fillet a raggi diversi", "name": f.name})
-                    return
                 size = length_value(param)
+                group = next((g for g in groups if abs(g[0] - size) <= 1e-9), None)
+                if group is None:
+                    group = [size, getattr(param, "expression", None), []]
+                    groups.append(group)
                 ents = es.edges
                 for j in range(ents.count):
                     e = ents.item(j)
@@ -449,8 +453,18 @@ class HistoryReader:
                     for t in (t0, (t0 + t1) / 2, t1):
                         ok, p = ev.getPointAtParameter(t)
                         samples.append(frame.point(p))
-                    edges.append(samples)
-            entry.update(edges=edges, size=size)
+                    group[2].append(samples)
+            if not groups:
+                groups = [[None, None, []]]
+            for n, (size, expression, edges) in enumerate(groups):
+                step = entry if n == len(groups) - 1 else dict(entry)
+                step.update(edges=edges, size=size)
+                if expression:
+                    step["sizeExpression"] = expression
+                if len(groups) > 1:
+                    step["name"] = "%s (%d)" % (f.name, n + 1)
+                    if step is not entry:
+                        self.features.append(step)
         elif k == "HoleFeature":
             self.read_hole(f, frame, entry)
         elif k == "CombineFeature":

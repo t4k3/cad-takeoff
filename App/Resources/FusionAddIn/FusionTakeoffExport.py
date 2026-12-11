@@ -24,6 +24,7 @@ PANEL_ID = "SolidScriptsAddinsPanel"
 SETTINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "settings.json")
 handlers = []
 last_warning = None   # why the last export carries no history (None: it does)
+last_kept = None      # the design changed in CAD Takeoff that the last export left alone
 
 
 def load_settings():
@@ -40,6 +41,30 @@ def save_settings(values):
             json.dump(values, f, indent=2)
     except Exception:
         pass
+
+
+def edited_in_cad_takeoff(path):
+    """A design saved by CAD Takeoff (its JSON is written on several lines; the add-in's on one):
+    it holds changes made there, and is not to be written over."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read(2) == "{\n"
+    except Exception:
+        return False
+
+
+def free_target(path):
+    """Where the export may go: `path`, or next to it as «name (da Fusion).ftk» (then «… 2», «… 3»)
+    when the design there was changed in CAD Takeoff."""
+    if not edited_in_cad_takeoff(path):
+        return path
+    stem = path[:-4] if path.lower().endswith(".ftk") else path
+    n = 1
+    while True:
+        candidate = "%s (da Fusion%s).ftk" % (stem, "" if n == 1 else " %d" % n)
+        if not edited_in_cad_takeoff(candidate):
+            return candidate
+        n += 1
 
 
 def body_colour(body):
@@ -157,7 +182,10 @@ def export_design(app, folder):
     if last_warning:
         doc["fusionError"] = last_warning
     safe = re.sub(r'[\\/:*?"<>|]+', "-", title).strip() or "Disegno"
-    path = os.path.join(folder, safe + ".ftk")
+    wanted = os.path.join(folder, safe + ".ftk")
+    path = free_target(wanted)
+    global last_kept
+    last_kept = wanted if path != wanted else None
     with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f)
     return path, len(features)
@@ -189,6 +217,9 @@ class ExecuteHandler(adsk.core.CommandEventHandler):
             save_settings(settings)
             path, count = export_design(app, folder)
             text = "Esportati %d corpi in:\n%s\n\nIn CAD Takeoff: Home › apri il disegno." % (count, path)
+            if last_kept:
+                text += ("\n\n«%s» è stato modificato in CAD Takeoff: non l'ho sovrascritto, "
+                         "questa esportazione è un file a parte." % os.path.basename(last_kept))
             if last_warning:
                 text += "\n\nAttenzione, solo mesh (non modificabile): " + last_warning
             app.userInterface.messageBox(text, "CAD Takeoff")

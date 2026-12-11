@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-11 09:17. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-11 10:54. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -204,6 +204,8 @@ flowchart LR
     T128["T128 · Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro<br/><i>claude</i>"]:::done
     T129["T129 · Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato<br/><i>claude</i>"]:::done
     T130["T130 · Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt<br/><i>claude</i>"]:::done
+    T131["T131 · Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)<br/><i>claude</i>"]:::done
+    T132["T132 · Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro<br/><i>claude</i>"]:::in_progress
   end
   T00 --> T02
   T00 --> T03
@@ -581,3 +583,5 @@ flowchart LR
 | T128 | Import Fusion: il corpo ricostruito si controlla sulla forma (ogni faccetta vicina e orientata come quella di Fusion), non solo su volume e ingombro | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>Tests/FusionAddIn |
 | T129 | Import Fusion: rapporto completo (perche' un corpo resta mesh, note lette da Fusion, cronologia non letta detta dall'add-in) e foglio Rapporto import dalla barra di stato | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Sources/CADCore/Document.swift<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>App/Resources/FusionAddIn<br>App/Sources/UI/Workspace/StatusBar.swift<br>Tests/FusionAddIn |
 | T130 | Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>App/Sources/Integration/Projects/ProjectLibrary.swift<br>App/Sources/UI/Home/HomeView.swift |
+| T131 | Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice) | done | claude | — | App/Resources/FusionAddIn<br>Tests/FusionAddIn |
+| T132 | Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro | in_progress | claude | — | App/Resources/FusionAddIn<br>Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Sources/CADCore/Parameters.swift<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>Tests/FusionAddIn |

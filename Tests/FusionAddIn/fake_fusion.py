@@ -323,3 +323,43 @@ assert len(copies) == 2, copies          # the hidden fourth placement left out
 assert [[round(v, 6) for v in row] for row in copies[0]] == [[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0]], copies[0]
 assert [[round(v, 6) for v in row] for row in copies[1]] == [[0, -1, 0, 70], [1, 0, 0, -10], [0, 0, 1, 0]], copies[1]
 print("fake Fusion repeated component: copies relative to the first placement")
+
+# --- a design changed and saved in CAD Takeoff is never written over ---------------------------
+edited = os.path.join(out, "modificati")
+os.makedirs(edited, exist_ok=True)
+first, _ = addin.export_design(app, edited)
+assert os.path.basename(first) == "Staffa v3.ftk" and addin.last_kept is None, first
+again, _ = addin.export_design(app, edited)             # the add-in's own export: replaced as always
+assert again == first and addin.last_kept is None, again
+with open(first, "w", encoding="utf-8") as fh:          # CAD Takeoff saves its JSON on several lines
+    fh.write('{\n  "version" : 2\n}')
+aside, _ = addin.export_design(app, edited)
+assert os.path.basename(aside) == "Staffa v3 (da Fusion).ftk" and addin.last_kept == first, aside
+with open(first, encoding="utf-8") as fh:
+    assert fh.read() == '{\n  "version" : 2\n}', "the changed design is as it was"
+later, _ = addin.export_design(app, edited)             # the export aside is the add-in's: replaced
+assert later == aside, later
+print("fake Fusion: a design changed in CAD Takeoff is left alone, the export goes next to it")
+
+
+# --- a fillet with two radii: one step per radius, its expression kept ---------------------------
+def brep_edge(a, b):
+    return Obj("BRepEdge", evaluator=Evaluator([a, b]))
+
+
+fillet = Obj("FilletFeature", name="Raccordo1", parentComponent=root, edgeSets=Coll([
+    types.SimpleNamespace(radius=Param("d9", "raggio", 0.3), edges=Coll([brep_edge(P3(0, 0, 0), P3(0, 0, 2))])),
+    types.SimpleNamespace(radius=Param("d10", "1 mm", 0.1), edges=Coll([brep_edge(P3(2, 0, 0), P3(2, 0, 2))])),
+    types.SimpleNamespace(radius=Param("d11", "raggio", 0.3), edges=Coll([brep_edge(P3(2, 2, 0), P3(2, 2, 2))]))]))
+reader = history.HistoryReader(design, False)
+reader.read_feature(fillet, "FilletFeature")
+steps = reader.features
+assert [s["name"] for s in steps] == ["Raccordo1 (1)", "Raccordo1 (2)"] and all(s["type"] == "fillet" for s in steps), steps
+assert [round(s["size"], 9) for s in steps] == [3.0, 1.0] and [len(s["edges"]) for s in steps] == [2, 1], steps
+assert [s.get("sizeExpression") for s in steps] == ["raggio", "1 mm"], steps
+assert [round(c, 6) for c in steps[1]["edges"][0][1]] == [20, 0, 10], steps[1]
+one = history.HistoryReader(design, False)
+one.read_feature(Obj("ChamferFeature", name="Smusso1", parentComponent=root, edgeSets=Coll([
+    types.SimpleNamespace(distance=Param("d12", "2 mm", 0.2), edges=Coll([brep_edge(P3(0, 0, 0), P3(2, 0, 0))]))])), "ChamferFeature")
+assert [(s["name"], s["type"], round(s["size"], 9)) for s in one.features] == [("Smusso1", "chamfer", 2.0)], one.features
+print("fake Fusion: fillets and chamfers by size, one step each")

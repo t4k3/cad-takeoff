@@ -32,6 +32,30 @@ def safe(name):
     return re.sub(r'[\\/:*?"<>|]+', "-", name).strip() or "Senza nome"
 
 
+def edited_in_cad_takeoff(path):
+    """A design saved by CAD Takeoff (its JSON is written on several lines; the add-in's on one):
+    it holds changes made there, and is not to be written over."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read(2) == "{\n"
+    except Exception:
+        return False
+
+
+def free_target(path):
+    """Where the export may go: `path`, or next to it as «name (da Fusion).ftk» (then «… 2», «… 3»)
+    when the design there was changed in CAD Takeoff."""
+    if not edited_in_cad_takeoff(path):
+        return path
+    stem = path[:-4] if path.lower().endswith(".ftk") else path
+    n = 1
+    while True:
+        candidate = "%s (da Fusion%s).ftk" % (stem, "" if n == 1 else " %d" % n)
+        if not edited_in_cad_takeoff(candidate):
+            return candidate
+        n += 1
+
+
 def body_colour(body):
     try:
         appearance = body.appearance
@@ -235,8 +259,11 @@ def run(context):
             progress.progressValue = n
             progress.message = "%s (%d di %d)" % (data.name, n + 1, len(files))
             adsk.doEvents()
-            path = os.path.join(target, *parts, safe(data.name) + ".ftk")
+            wanted = os.path.join(target, *parts, safe(data.name) + ".ftk")
+            path = free_target(wanted)        # never over a design changed in CAD Takeoff
             label = "/".join(parts + [data.name])
+            if path != wanted:
+                label += " [modificato in CAD Takeoff: esportato come %s]" % os.path.basename(path)
             try:
                 changed = data.dateModified   # seconds since epoch
                 # Up to date and already with its history (older exports were meshes only).
