@@ -34,16 +34,22 @@ enum PressPullCommand {
             }
             plans = movable.map(\.2)
             faceIDs = movable.map(\.0)
-            session?.update("face") { $0.value = .references(picked.map { "\($0.0)" }) }
+            // Only the faces that move count: a curved one stays highlighted but is not «selected».
+            session?.update("face") { $0.value = .references(movable.map { "\($0.0)" }) }
             var notes: [String] = []
             let heights = Set(plans.compactMap { if case let .height(id, _, _) = $0 { id } else { nil } })
             let names = heights.compactMap { id in model.document.features.first { $0.id == id }?.name }.sorted()
             if !names.isEmpty { notes.append("Cambia l'altezza di " + names.map { "«\($0)»" }.joined(separator: ", ") + ".") }
             let offsets = plans.filter { if case .offset = $0 { true } else { false } }.count
             if offsets > 0 { notes.append(offsets == 1 ? "1 faccia estrusa (tirando si unisce, spingendo taglia)." : "\(offsets) facce estruse (tirando si uniscono, spingendo tagliano).") }
-            if fixed > 0 { notes.append("\(fixed) facc\(fixed == 1 ? "ia curva o complessa ignorata" : "e curve o complesse ignorate").") }
+            if fixed > 0 {
+                notes.append("\(fixed) facc\(fixed == 1 ? "ia curva o complessa" : "e curve o complesse"): Premi/Tira sposta solo facce piane, " +
+                             (movable.isEmpty ? "scegline una piana per avere la freccia." : "\(fixed == 1 ? "è ignorata" : "sono ignorate")."))
+            }
             if picked.isEmpty { notes = ["Clicca le facce piane da spostare: ogni clic aggiunge o toglie."] }
-            session?.update("what") { $0.label = notes.joined(separator: " ") }
+            let warn = fixed > 0 && movable.isEmpty
+            session?.update("what") { $0.label = notes.joined(separator: " "); $0.kind = .note(warning: warn) }
+            if warn { model.statusMessage = "Premi/Tira: la faccia scelta è curva, non ha una freccia. Scegli una faccia piana." }
             guard let (id, snap, _) = movable.first, let frame = PressPull.frame(of: id, in: snap) else { workspace.manipulator = nil; return }
             if let m = workspace.manipulator {
                 m.origin = frame.centre; m.inward = frame.normal

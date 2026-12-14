@@ -2629,6 +2629,48 @@
       "suggested": "claude",
       "owner": "claude",
       "started": "2026-12-11 09:50"
+    },
+    {
+      "id": "T133",
+      "title": "Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi",
+      "phase": "Collaudo 14/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Viewport/ViewportContainer.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-14 08:08",
+      "finished": "2026-12-14 08:14"
+    },
+    {
+      "id": "T134",
+      "title": "Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono",
+      "phase": "Collaudo 14/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Features/PressPullCommand.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-14 08:08",
+      "finished": "2026-12-14 08:14"
+    },
+    {
+      "id": "T135",
+      "title": "Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile",
+      "phase": "Collaudo 14/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "App/Sources/UI/Features/ShellCommand.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-14 08:10",
+      "finished": "2026-12-14 08:14"
     }
   ]
 }

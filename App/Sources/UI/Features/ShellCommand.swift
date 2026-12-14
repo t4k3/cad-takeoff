@@ -29,8 +29,28 @@ enum ShellCommand {
             return Feature(name: "Guscio \(model.document.features.count + 1)",
                            kind: .shell(ShellSpec(body: body, thickness: thickness(f), openFaces: faces)))
         }
+        /// The thickness arrow on the first open face, pointing into the material (the way the
+        /// wall grows), as Fusion's: dragged or clicked to type.
+        func placeArrow(_ f: [CommandField]) {
+            let (body, faces) = picked()
+            guard let body, let first = faces.first,
+                  let snap = model.evaluation().bodies.first(where: { $0.id == body })?.snapshot,
+                  let frame = PressPull.frame(of: first, in: snap) else { workspace.manipulator = nil; return }
+            let t = thickness(f)
+            if let m = workspace.manipulator {
+                m.origin = frame.centre; m.inward = -frame.normal
+                if !m.isDragging { m.value = t }
+            } else {
+                let arrow = DistanceManipulator(origin: frame.centre, inward: -frame.normal, factor: 1, value: t,
+                                                range: 0.05...1000, label: "Spessore")
+                arrow.pointsAlong = true
+                arrow.onChange = { v in session?.update("t") { $0.value = .number(max(0.05, v)) } }
+                workspace.manipulator = arrow
+            }
+        }
         func preview(_ f: [CommandField]) {
             let (body, faces) = picked()
+            placeArrow(f)
             session?.update("faces") { $0.value = .references(faces.map(\.rawValue)) }
             session?.update("what") {
                 $0.label = body == nil ? "Clicca le facce da lasciare aperte, o seleziona prima un corpo per un guscio chiuso."
@@ -44,6 +64,7 @@ enum ShellCommand {
         func finish() {
             workspace.onGeoSelectionChange = nil
             workspace.edgePicking = false
+            workspace.manipulator = nil
             workspace.requestPreview(nil)
         }
         let created = CommandSession(

@@ -1,6 +1,6 @@
 # Grafo dei task
 
-_Generato da `scripts/graph.py` — 2026-12-11 10:54. Non modificare a mano._
+_Generato da `scripts/graph.py` — 2026-12-14 08:14. Non modificare a mano._
 
 Legenda: verde = done · giallo = in corso · rosso = bloccato · grigio = da fare. Etichetta: `ID · titolo · agente`.
 
@@ -206,6 +206,11 @@ flowchart LR
     T130["T130 · Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt<br/><i>claude</i>"]:::done
     T131["T131 · Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)<br/><i>claude</i>"]:::done
     T132["T132 · Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro<br/><i>claude</i>"]:::in_progress
+  end
+  subgraph P34["Collaudo 14/12"]
+    T133["T133 · Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi<br/><i>claude</i>"]:::done
+    T134["T134 · Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono<br/><i>claude</i>"]:::done
+    T135["T135 · Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile<br/><i>claude</i>"]:::done
   end
   T00 --> T02
   T00 --> T03
@@ -585,3 +590,6 @@ flowchart LR
 | T130 | Import Fusion: rapporto su tutta la cartella dei progetti (corpi modificabili e mesh, cause in classifica) da Home, scritto in rapporto-import-fusion.txt | done | claude | — | Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>App/Sources/Integration/Projects/ProjectLibrary.swift<br>App/Sources/UI/Home/HomeView.swift |
 | T131 | Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice) | done | claude | — | App/Resources/FusionAddIn<br>Tests/FusionAddIn |
 | T132 | Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro | in_progress | claude | — | App/Resources/FusionAddIn<br>Packages/CADCore/Sources/CADCore/Import<br>Packages/CADCore/Sources/CADCore/Parameters.swift<br>Packages/CADCore/Tests/CADCoreTests/FusionImportTests.swift<br>Tests/FusionAddIn |
+| T133 | Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi | done | claude | — | App/Sources/UI/Viewport/ViewportContainer.swift |
+| T134 | Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono | done | claude | — | App/Sources/UI/Features/PressPullCommand.swift |
+| T135 | Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile | done | claude | — | App/Sources/UI/Features/ShellCommand.swift |

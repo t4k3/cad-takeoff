@@ -151,6 +151,13 @@ struct ViewportContainer: View {
             viewport.redraw()
             workspace.viewRequest = nil
         }
+        // A drag arrow that points at the camera (a face seen square on, as from the top) shows
+        // as a dot only: the view turns to 3/4, as Estrudi already does, so it can be seen.
+        .onChange(of: manipulatorAxisKey) { _, _ in
+            guard let m = workspace.manipulator, workspace.viewRequest == nil else { return }
+            let f = viewport.camera.forward, a = m.inward.normalized
+            if abs(Double(f.x) * a.x + Double(f.y) * a.y + Double(f.z) * a.z) > 0.9 { workspace.viewRequest = .home }
+        }
         .onChange(of: workspace.sketchCameraRequest) { _, request in
             guard let request else { return }
             viewport.applySketchCamera(request, plane: workspace.sketch?.sketch.plane ?? .xy, focus: workspace.sketchFocus)
@@ -552,6 +559,13 @@ struct ViewportContainer: View {
 
     /// Arrow length: about 70 points on screen.
     private var arrowLength: Double { 70 * viewport.mmPerPoint }
+
+    /// Which arrow is shown and where it points (to notice a new one or one turned).
+    private var manipulatorAxisKey: String {
+        guard let m = workspace.manipulator else { return "" }
+        let a = m.inward.normalized
+        return "\(ObjectIdentifier(m).hashValue) " + String(format: "%.2f %.2f %.2f", a.x, a.y, a.z)
+    }
 
     /// Value next to the arrow tip, like Fusion's on-canvas input.
     @ViewBuilder private var manipulatorLabel: some View {

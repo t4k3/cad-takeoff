@@ -2294,3 +2294,30 @@ Inizio **Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smuss
 
 ### 2026-12-11 10:54 · claude · DONE `T131`
 **Add-in Fusion: un disegno modificato e salvato in CAD Takeoff non viene sovrascritto dall'export (scrive accanto «nome (da Fusion).ftk» e lo dice)** — completato
+
+### 2026-12-14 08:08 · claude · NUOVO TASK `T133`
+Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi (dipende da —)
+
+### 2026-12-14 08:08 · claude · NUOVO TASK `T134`
+Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono (dipende da —)
+
+### 2026-12-14 08:08 · claude · CLAIM `T133`
+Inizio **Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi**. File: App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-14 08:08 · claude · CLAIM `T134`
+Inizio **Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono**. File: App/Sources/UI/Features/PressPullCommand.swift
+
+### 2026-12-14 08:10 · claude · NUOVO TASK `T135`
+Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile (dipende da —)
+
+### 2026-12-14 08:10 · claude · CLAIM `T135`
+Inizio **Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile**. File: App/Sources/UI/Features/ShellCommand.swift
+
+### 2026-12-14 08:14 · claude · DONE `T133`
+**Freccia di trascinamento che punta verso la camera (faccia vista di fronte, per esempio Premi/Tira dall'alto): si vede solo un pallino; la vista va girata a 3/4 come fa gia' Estrudi** — completato
+
+### 2026-12-14 08:14 · claude · DONE `T134`
+**Premi/Tira: una faccia curva viene contata come selezionata («1 selezionato») e non nasce la freccia; dirlo come avviso e contare solo le facce che si muovono** — completato
+
+### 2026-12-14 08:14 · claude · DONE `T135`
+**Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile** — completato
