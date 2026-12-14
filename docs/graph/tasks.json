@@ -2617,7 +2617,7 @@
       "id": "T132",
       "title": "Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro",
       "phase": "Import Fusion 11/12",
-      "status": "in_progress",
+      "status": "done",
       "deps": [],
       "paths": [
         "App/Resources/FusionAddIn",
@@ -2628,7 +2628,8 @@
       ],
       "suggested": "claude",
       "owner": "claude",
-      "started": "2026-12-11 09:50"
+      "started": "2026-12-11 09:50",
+      "finished": "2026-12-14 09:02"
     },
     {
       "id": "T133",
@@ -2671,6 +2672,24 @@
       "owner": "claude",
       "started": "2026-12-14 08:10",
       "finished": "2026-12-14 08:14"
+    },
+    {
+      "id": "T136",
+      "title": "Premi/Tira su una parete cilindrica completa (esterna, foro, interno del guscio): cambia il diametro con la freccia, come l'offset di faccia di Fusion",
+      "phase": "Collaudo 14/12",
+      "status": "done",
+      "deps": [],
+      "paths": [
+        "Packages/CADCore/Sources/CADCore/Kernel/PressPull.swift",
+        "Packages/CADCore/Tests/CADCoreTests/PressPullTests.swift",
+        "App/Sources/UI/Features/PressPullCommand.swift",
+        "App/Sources/UI/Workspace/WorkspaceState.swift",
+        "App/Sources/UI/Viewport/ViewportContainer.swift"
+      ],
+      "suggested": "claude",
+      "owner": "claude",
+      "started": "2026-12-14 08:42",
+      "finished": "2026-12-14 09:02"
     }
   ]
 }

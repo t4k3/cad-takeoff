@@ -2321,3 +2321,15 @@ Inizio **Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta
 
 ### 2026-12-14 08:14 · claude · DONE `T135`
 **Guscio: freccia da trascinare per lo spessore sulla prima faccia aperta (come in Fusion), etichetta modificabile** — completato
+
+### 2026-12-14 08:42 · claude · NUOVO TASK `T136`
+Premi/Tira su una parete cilindrica completa (esterna, foro, interno del guscio): cambia il diametro con la freccia, come l'offset di faccia di Fusion (dipende da —)
+
+### 2026-12-14 08:42 · claude · CLAIM `T136`
+Inizio **Premi/Tira su una parete cilindrica completa (esterna, foro, interno del guscio): cambia il diametro con la freccia, come l'offset di faccia di Fusion**. File: Packages/CADCore/Sources/CADCore/Kernel/PressPull.swift, Packages/CADCore/Tests/CADCoreTests/PressPullTests.swift, App/Sources/UI/Features/PressPullCommand.swift, App/Sources/UI/Workspace/WorkspaceState.swift, App/Sources/UI/Viewport/ViewportContainer.swift
+
+### 2026-12-14 09:02 · claude · DONE `T132`
+**Import Fusion: estrusioni e rivoluzioni «interseca», raccordi e smussi con misure diverse (un passo per misura) e raggio che segue il parametro** — completato
+
+### 2026-12-14 09:02 · claude · DONE `T136`
+**Premi/Tira su una parete cilindrica completa (esterna, foro, interno del guscio): cambia il diametro con la freccia, come l'offset di faccia di Fusion** — completato

@@ -153,6 +153,10 @@ struct ViewportContainer: View {
         }
         // A drag arrow that points at the camera (a face seen square on, as from the top) shows
         // as a dot only: the view turns to 3/4, as Estrudi already does, so it can be seen.
+        .onChange(of: viewport.camera.pose, initial: true) { _, _ in
+            let f = viewport.camera.forward
+            workspace.viewForward = Vec3(Double(f.x), Double(f.y), Double(f.z))
+        }
         .onChange(of: manipulatorAxisKey) { _, _ in
             guard let m = workspace.manipulator, workspace.viewRequest == nil else { return }
             let f = viewport.camera.forward, a = m.inward.normalized
